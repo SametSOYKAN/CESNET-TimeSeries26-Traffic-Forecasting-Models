@@ -1,0 +1,21 @@
+SELFTEST PASS: synthetic tar.gz streaming, all three axes and institution CSV paths
+SELFTEST PASS: mask, missing history/target, aggregate mismatch, trailing coverage, duplicate slots, full Monday weeks
+Verified 17,216 samples per global epoch, 2,152 global and 640 local updates per fit
+Verified 9,953 historical candidates, 1,484 validation institution-weeks and 252 common institutions
+Verified 378 two-sided paired comparisons for family378
+Verified 84 two-sided paired comparisons for family42
+Verified 28 two-sided paired comparisons for family14
+Verified primary scores, training gaps, recorded timings and rank decisions
+               low         high
+figure                         
+1       100.134400   465.427287
+2       539.502825  2992.145468
+3       -69.069304    18.390036
+4       -38.330341    12.774296
+GUN main_panel Friedman, Iman-Davenport, Spearman 1546.134320175437 140.51429991095935 0.7874097007223942
+GUN daily_control_panel Friedman, Iman-Davenport, Spearman 475.91562499999964 77.19591028630374 0.43333333333333335
+GUN Ridge/Naive-7 period reversals 86
+HAFTA main_panel Friedman, Iman-Davenport, Spearman 1591.3042763157882 146.9856264778792 0.696594427244582
+HAFTA daily_control_panel Friedman, Iman-Davenport, Spearman 426.10312499999964 66.99334498378627 0.6666666666666667
+HAFTA Ridge/Naive-7 period reversals 128
+PASS: 37 configurations, 256 institutions, 5,248 institution-weeks. See results/.
