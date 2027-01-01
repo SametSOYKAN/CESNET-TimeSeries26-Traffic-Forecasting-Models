@@ -1,0 +1,5 @@
+-r ../requirements.txt
+scikit-learn==1.8.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+h5py==3.16.0

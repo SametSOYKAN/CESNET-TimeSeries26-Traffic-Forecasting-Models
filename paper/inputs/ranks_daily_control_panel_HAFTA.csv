@@ -1,0 +1,10 @@
+model,mean_rank,wins
+Naive_7@ortak,3.7890625,95
+HGB_Direct7@1_day_47A,6.890625,12
+HGB_Recursive1@1_day_47A,6.70703125,16
+Ridge_Direct7@1_day_47A,6.03515625,14
+Ridge_Recursive1@1_day_47A,3.55859375,51
+LSTM_MIMO7@1_day,5.0234375,19
+GRU_MIMO7@1_day,4.41796875,25
+LSTM_Recursive1@1_day,4.16796875,17
+GRU_Recursive1@1_day,4.41015625,7

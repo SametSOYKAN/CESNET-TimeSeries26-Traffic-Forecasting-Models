@@ -1,0 +1,46 @@
+[
+  {
+    "version": "original",
+    "limit": 2567334965.0,
+    "max_error_on_replay": 7.450580596923828e-09,
+    "capped": 0,
+    "max_forecast": 145537800.53625137,
+    "jan27": 145537800.53625137,
+    "day1": 33301240.793669507,
+    "daily_mae": 20640264.84893646,
+    "weekly_mae": 144416897.53916687
+  },
+  {
+    "version": "cap_only",
+    "limit": 3695910.0,
+    "max_error_on_replay": null,
+    "capped": 39,
+    "max_forecast": 3695909.999999997,
+    "jan27": 3695909.999999997,
+    "day1": 3695909.999999997,
+    "daily_mae": 851923.2694010867,
+    "weekly_mae": 5898506.48241927
+  },
+  {
+    "version": "refit_only",
+    "limit": 2567334965.0,
+    "max_error_on_replay": null,
+    "capped": 0,
+    "max_forecast": 625113.4720642687,
+    "jan27": 611787.2836403408,
+    "day1": 623011.9911007517,
+    "daily_mae": 82769.21038924169,
+    "weekly_mae": 474255.25261137413
+  },
+  {
+    "version": "mask",
+    "limit": 3695910.0,
+    "max_error_on_replay": null,
+    "capped": 0,
+    "max_forecast": 625113.4720642687,
+    "jan27": 611787.2836403408,
+    "day1": 623011.9911007517,
+    "daily_mae": 82769.21038924169,
+    "weekly_mae": 474255.25261137413
+  }
+]

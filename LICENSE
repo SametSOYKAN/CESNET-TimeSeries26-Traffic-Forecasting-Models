@@ -1,0 +1,137 @@
+TİCARİ OLMAYAN KULLANIM LİSANSI
+CESNET-TimeSeries26 çalışmasının özgün araştırma kodu
+Sürüm 1.0  |  Türkçe metin ve İngilizce çevirisi
+
+1. Kapsam
+
+Bu izin, yalnızca bu depoda yer alan ve lisans vermeye yetkili hak
+sahiplerinin bu koşullarla sunduğu özgün yazılım kodunu kapsar.
+Aşağıda bu kod ve değiştirilmiş sürümlerinde yer alan bu koda ait
+bölümler "Kod" olarak anılır.
+
+2. Ticari olmayan kullanıma verilen izinler
+
+Her kişi ve kuruluşa, ticari olmayan amaçlarla, dünya genelinde,
+koruma süresi boyunca, bedelsiz ve münhasır olmayan şekilde aşağıdaki
+izinler verilir.
+
+a) Kod incelenebilir, yüklenebilir, çalıştırılabilir ve sınanabilir.
+b) Kodun tamamı veya bir bölümü çoğaltılabilir.
+c) Kod işlenebilir, değiştirilebilir, uyarlanabilir ve başka yazılımlarla
+   birleştirilebilir.
+d) Kodun özgün veya değiştirilmiş kopyaları bedelsiz olarak yayılabilir.
+e) Kod sunulabilir, gösterilebilir ve internet üzerinden erişime
+   açılması dâhil olmak üzere umuma iletilebilir.
+
+Bu izinler kişisel öğrenmeyi, ticari olmayan eğitimi, bilimsel
+araştırmayı, sonuçların bağımsız doğrulanmasını ve bu çalışmaların
+bulgularının yayımlanmasını kapsar. Bir kişinin maaş alması veya bir
+akademik yayının ücretli bir dergide çıkması tek başına Kodun ticari
+amaçla kullanıldığı anlamına gelmez.
+
+3. Paylaşım koşulları
+
+Kodun tamamını veya bir bölümünü paylaşanlar bu lisans metnini ve
+mevcut hak sahipliği bildirimlerini korur. Değiştirilmiş kopyalarda
+değişiklikler açıkça belirtilir. Alıcılar, kapsamdaki Kod üzerinde bu
+metindeki izinleri doğrudan hak sahiplerinden alır. Kodun değiştirilmesi
+veya başka bir yazılıma eklenmesi ticari kullanım izni vermez.
+
+4. Ticari kullanım için iki imza
+
+Bu lisans ticari kullanım izni vermez. Kodun ticari amaçla kullanılması
+için önceden hem Samet Soykan hem de Filiz Ersöz tarafından imzalanmış
+ayrı bir yazılı lisans gerekir. Tek kişinin onayı yeterli değildir.
+Ticari lisansın kapsamı, kullanılacak mali haklar ayrı ayrı belirtilerek
+yazılı sözleşmede belirlenir. Gerekli diğer hak sahibi izinleri saklıdır.
+
+Ticari kullanım, Kodun doğrudan veya dolaylı gelir elde etmek ya da
+ticari avantaj sağlamak amacıyla kullanılmasıdır. Kodun satışı, ücretli
+bir ürüne veya hizmete eklenmesi, ücretli danışmanlıkta kullanılması,
+müşterilere sunulan bir tahmin hizmetinde çalıştırılması ve bir
+işletmenin ticari faaliyetlerinde iç kullanım bu kapsamdadır.
+Kullanıcının hukuki statüsünden bağımsız olarak kullanım amacı esas alınır.
+
+5. Kapsam dışında kalan unsurlar
+
+Bu metin hak sahipliğini devretmez ve gelir paylaşımını belirlemez.
+CESNET-TimeSeries26 veri seti, üçüncü taraf yazılımları ve içerikleri,
+makale, ek tablolar ve şekiller bu kod lisansının dışındadır. Bunlar
+için ilgili hak ve kullanım koşulları geçerlidir. Bağımsız geliştirilen
+kod, bilimsel fikirler, yöntemler ve olgusal bulgular üzerinde bu
+metinle hak iddia edilmez. Kanundan doğan hak ve istisnalar saklıdır.
+
+6. Garanti
+
+Kod, yürürlükteki mevzuatın izin verdiği ölçüde herhangi bir garanti
+verilmeksizin mevcut hâliyle sunulur. Aşağıdaki İngilizce çeviri ile
+Türkçe metin arasında farklılık olursa Türkçe metin esas alınır.
+
+
+NONCOMMERCIAL SOFTWARE LICENSE
+Original research code for the CESNET-TimeSeries26 study
+Version 1.0  |  English translation
+
+1. Scope
+
+This permission covers only original software code in this repository
+offered on these terms by the holders of the relevant licensing rights.
+"Code" means that code, including portions of it in modified versions.
+
+2. Permissions for noncommercial purposes
+
+Every person and organization is granted the following worldwide,
+royalty-free, nonexclusive permissions for the term of copyright,
+solely for noncommercial purposes.
+
+a) Inspect, install, run and test the Code.
+b) Reproduce all or part of the Code.
+c) Modify, adapt, create derivative works from, and combine the Code
+   with other software.
+d) Distribute original or modified copies of the Code free of charge.
+e) Present, display and communicate the Code to the public, including
+   making it available online.
+
+These permissions cover personal learning, noncommercial teaching,
+scientific research, independent verification and publication of the
+resulting findings. Receiving a salary or publishing academic findings
+in a subscription or fee-charging journal does not by itself constitute
+commercial use of the Code.
+
+3. Conditions for sharing
+
+Anyone sharing all or part of the Code must retain this license and
+existing rights notices, and clearly identify changes in modified copies.
+Recipients receive these permissions directly from the rights holders
+for the covered Code. Modifying or integrating the Code into other
+software does not authorize commercial use.
+
+4. Both signatures required for commercial use
+
+No commercial use is granted under this license. Commercial use of the
+Code requires a separate prior written license signed by both Samet
+Soykan and Filiz Ersöz. Approval from either person alone is insufficient.
+The written agreement must specify each economic right being licensed.
+Any other required rights-holder permissions also remain necessary.
+
+Commercial use means use intended to generate revenue or obtain a
+business advantage, directly or indirectly. Examples include selling
+the Code, incorporating it into a paid product or service, using it
+in paid consulting, operating a customer-facing commercial forecasting
+service, or using it internally in a business's commercial operations.
+The purpose of use determines its status, regardless of the type of user.
+
+5. Exclusions
+
+These terms do not transfer ownership or allocate revenue. This software
+license excludes the CESNET-TimeSeries26 dataset, third-party software
+and content, the manuscript, supplementary tables and figures. The
+respective terms and rights apply to those materials. No rights over
+independently developed code, scientific ideas, methods or factual
+findings are claimed here. Statutory rights and exceptions are unaffected.
+
+6. Warranty
+
+The Code is provided as it stands without warranty to the extent allowed
+by applicable law. In case of a difference between the English translation
+and the Turkish text, the Turkish text governs.

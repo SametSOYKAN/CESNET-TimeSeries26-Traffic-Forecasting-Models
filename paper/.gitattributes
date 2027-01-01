@@ -1,0 +1,3 @@
+# Keep the same byte representation in Windows, Linux and macOS checkouts.
+* -text
+*.pdf binary

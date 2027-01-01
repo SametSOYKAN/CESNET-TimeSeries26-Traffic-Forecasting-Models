@@ -1,0 +1,24 @@
+{
+  "asama": 38,
+  "durum": "test_verisi_acilmadan_kilitlenmis_on_protokol",
+  "tarih": "2026-11-10",
+  "protokol_dosyasi": "38_Bagimsiz_Test_Oncesi_Kilitli_Protokol.md",
+  "sha256": "206a76ac481a632d4e781743390849208b486fd84d47df3817578875866abe9f",
+  "test_start_utc": "2025-10-09T00:00:00Z",
+  "test_end_exclusive_utc": "2026-06-30T22:00:00Z",
+  "initial_training_end_exclusive_utc": "2025-10-09T00:00:00Z",
+  "cohort": 276,
+  "minimum_monthly_samples": 100,
+  "primary_strategy": "hgb_aylik_expanding",
+  "primary_metric": "median_across_institutions_of_whole_test_smape",
+  "bootstrap_reps": 2000,
+  "bootstrap_seed": 20261110,
+  "strategies": [
+    "ridge_sabit",
+    "ridge_aylik_expanding",
+    "hgb_sabit",
+    "hgb_aylik_expanding"
+  ],
+  "cpu_only": true,
+  "test_data_read": false
+}

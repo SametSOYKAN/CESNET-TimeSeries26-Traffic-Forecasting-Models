@@ -1,2 +1,8 @@
-# Auto detect text files and perform LF normalization
+# Preserve original file bytes for the frozen manifests.
 * text=auto
+*.py -text
+*.csv -text
+catalog.json -text
+support/** -text
+replication/** -text
+*.pdf binary

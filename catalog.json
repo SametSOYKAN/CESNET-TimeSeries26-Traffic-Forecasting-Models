@@ -1,0 +1,2264 @@
+[
+  {
+    "order": 1,
+    "key": "D116",
+    "phase": "01",
+    "stage": "01",
+    "role": "envanter",
+    "path": "src/01_data/01_Ham_Veri_Envanteri.py",
+    "file": "01_Ham_Veri_Envanteri.py",
+    "cells": [
+      1
+    ],
+    "see_before": [],
+    "sha256": "7a50759c1a1b9606ed45ff3c4de639a8bd2760effd0d0ec57f915978ac90ffcf",
+    "size": 5908,
+    "preset": false,
+    "purpose_tr": "Ham veri arşivini listele"
+  },
+  {
+    "order": 2,
+    "key": "D115",
+    "phase": "01",
+    "stage": "02",
+    "role": "inceleme",
+    "path": "src/01_data/02_Zaman_Indeksleri_ve_Ornek_Veri_Dogrulama.py",
+    "file": "02_Zaman_Indeksleri_ve_Ornek_Veri_Dogrulama.py",
+    "cells": [
+      2,
+      4
+    ],
+    "see_before": [
+      1
+    ],
+    "sha256": "8887b5cf13669408c8c065bc2983794abd282146ca9834ff38a8ee1bdd6a674f",
+    "size": 7117,
+    "preset": false,
+    "purpose_tr": "Zaman dizinlerini ve örnek veriyi doğrula"
+  },
+  {
+    "order": 3,
+    "key": "D114",
+    "phase": "01",
+    "stage": "03",
+    "role": "inceleme",
+    "path": "src/01_data/03_Kurum_Saatlik_Veri_Kalitesi.py",
+    "file": "03_Kurum_Saatlik_Veri_Kalitesi.py",
+    "cells": [
+      3
+    ],
+    "see_before": [
+      1,
+      2
+    ],
+    "sha256": "182779eac0683d8efcb58372b566b12dbdebfd04cef26eeaf67ed72f5318e9cc",
+    "size": 8508,
+    "preset": false,
+    "purpose_tr": "Kurumların saatlik veri kalitesini incele"
+  },
+  {
+    "order": 4,
+    "key": "D113",
+    "phase": "01",
+    "stage": "04",
+    "role": "inceleme",
+    "path": "src/01_data/04_Ortak_Kesintiler_ve_Kuruma_Ozgu_Bosluklar.py",
+    "file": "04_Ortak_Kesintiler_ve_Kuruma_Ozgu_Bosluklar.py",
+    "cells": [
+      5
+    ],
+    "see_before": [
+      3
+    ],
+    "sha256": "ee4f1054f5d4976469622865fe29ae211e737c7c0ab210c9557deb42c4f55269",
+    "size": 6358,
+    "preset": false,
+    "purpose_tr": "Ortak ve kuruma özgü boşlukları ayır"
+  },
+  {
+    "order": 5,
+    "key": "D112",
+    "phase": "01",
+    "stage": "05",
+    "role": "inceleme",
+    "path": "src/01_data/05_Resmi_Kesintiler_ve_Ortak_Bosluk_Dogrulamasi.py",
+    "file": "05_Resmi_Kesintiler_ve_Ortak_Bosluk_Dogrulamasi.py",
+    "cells": [
+      6
+    ],
+    "see_before": [
+      4
+    ],
+    "sha256": "d91d16d3a38ced48e37e34953bc464569db4a1e195aacefaf472b46011fe8794",
+    "size": 7730,
+    "preset": false,
+    "purpose_tr": "Bildirilen kesintileri boşluklarla eşleştir"
+  },
+  {
+    "order": 6,
+    "key": "D111",
+    "phase": "01",
+    "stage": "06",
+    "role": "inceleme",
+    "path": "src/01_data/06_Kesinti_Sinir_Saatleri_Dogrulama.py",
+    "file": "06_Kesinti_Sinir_Saatleri_Dogrulama.py",
+    "cells": [
+      7
+    ],
+    "see_before": [
+      5
+    ],
+    "sha256": "5656a3fcfdd8c04d6162289e14a5d0435ea4e7ca4ec276a8d16c6e799f99c05c",
+    "size": 6356,
+    "preset": false,
+    "purpose_tr": "Kesintilerin sınır saatlerini kontrol et"
+  },
+  {
+    "order": 7,
+    "key": "D110",
+    "phase": "01",
+    "stage": "07",
+    "role": "inceleme",
+    "path": "src/01_data/07_Saat_Degisimi_ve_Kalan_Bosluklar.py",
+    "file": "07_Saat_Degisimi_ve_Kalan_Bosluklar.py",
+    "cells": [
+      8
+    ],
+    "see_before": [
+      6
+    ],
+    "sha256": "6be8178512ade3ebaa42c2d515c7d30008b9a0a1e0205d718c68a3a061307097",
+    "size": 5559,
+    "preset": false,
+    "purpose_tr": "Saat değişimlerini ve kalan boşlukları incele"
+  },
+  {
+    "order": 8,
+    "key": "D109",
+    "phase": "01",
+    "stage": "08",
+    "role": "inceleme",
+    "path": "src/01_data/08_Kuruma_Ozgu_Bosluk_Desenleri.py",
+    "file": "08_Kuruma_Ozgu_Bosluk_Desenleri.py",
+    "cells": [
+      9
+    ],
+    "see_before": [
+      7
+    ],
+    "sha256": "d64441e6acc037287a05fa1d22ef768af138ae96f959ce5a70aaf15e24f14aae",
+    "size": 10261,
+    "preset": false,
+    "purpose_tr": "Kurum bazında eksiklik desenlerini çıkar"
+  },
+  {
+    "order": 9,
+    "key": "D108",
+    "phase": "01",
+    "stage": "09",
+    "role": "inceleme",
+    "path": "src/01_data/09_Kurum_Kapsami_ve_Deney_Adaylari.py",
+    "file": "09_Kurum_Kapsami_ve_Deney_Adaylari.py",
+    "cells": [
+      10
+    ],
+    "see_before": [
+      8
+    ],
+    "sha256": "320db17ab8e616f6c0cf859cd7eca63a4dcc488cda19666b4b9bf6bb8fdc69a5",
+    "size": 7946,
+    "preset": false,
+    "purpose_tr": "Kapsamı ve deney adaylarını belirle"
+  },
+  {
+    "order": 10,
+    "key": "D107",
+    "phase": "01",
+    "stage": "10",
+    "role": "inceleme",
+    "path": "src/01_data/10_Trafik_Degiskenleri_ve_Deger_Kalitesi.py",
+    "file": "10_Trafik_Degiskenleri_ve_Deger_Kalitesi.py",
+    "cells": [
+      11
+    ],
+    "see_before": [
+      9
+    ],
+    "sha256": "ba57d719624de51913314565645a5c7e07bea06b2fbe7a3a19a9d46b2c17155e",
+    "size": 8816,
+    "preset": false,
+    "purpose_tr": "Trafik değişkenlerinin değerlerini kontrol et"
+  },
+  {
+    "order": 11,
+    "key": "D106",
+    "phase": "01",
+    "stage": "11",
+    "role": "inceleme",
+    "path": "src/01_data/11_Degisken_Semantigi_ve_Uc_Deger_Denetimi.py",
+    "file": "11_Degisken_Semantigi_ve_Uc_Deger_Denetimi.py",
+    "cells": [
+      12
+    ],
+    "see_before": [
+      10
+    ],
+    "sha256": "9307e3654a7af4b845ecd5c7aab69641390a0c598d73cdcd6f8bbe0090359fe0",
+    "size": 8099,
+    "preset": false,
+    "purpose_tr": "Değişken anlamlarını ve uç değerleri incele"
+  },
+  {
+    "order": 12,
+    "key": "D105",
+    "phase": "01",
+    "stage": "12",
+    "role": "inceleme",
+    "path": "src/01_data/12_Toplam_Ortalama_Payda_Dogrulamasi.py",
+    "file": "12_Toplam_Ortalama_Payda_Dogrulamasi.py",
+    "cells": [
+      13
+    ],
+    "see_before": [
+      11
+    ],
+    "sha256": "a6daeed44be2120b57c909b534a93f59fb3ba7bb4b5730e03a14313a9ca053c5",
+    "size": 5573,
+    "preset": false,
+    "purpose_tr": "Toplam ve ortalama paydalarını doğrula"
+  },
+  {
+    "order": 13,
+    "key": "D104",
+    "phase": "01",
+    "stage": "13",
+    "role": "inceleme",
+    "path": "src/01_data/13_On_Dakika_Saatlik_Toplulastirma_Dogrulamasi.py",
+    "file": "13_On_Dakika_Saatlik_Toplulastirma_Dogrulamasi.py",
+    "cells": [
+      14
+    ],
+    "see_before": [
+      12
+    ],
+    "sha256": "4244f2bd83c529482f32d55d05f4a7873418a2fee1bf2ef10b321ec1294048d0",
+    "size": 8061,
+    "preset": false,
+    "purpose_tr": "10 dakikadan saatliğe toplulaştırmayı denetle"
+  },
+  {
+    "order": 14,
+    "key": "D103",
+    "phase": "01",
+    "stage": "14",
+    "role": "inceleme",
+    "path": "src/01_data/14_Eksik_Alt_Pencereler_ve_Ortalama_Formulleri.py",
+    "file": "14_Eksik_Alt_Pencereler_ve_Ortalama_Formulleri.py",
+    "cells": [
+      15
+    ],
+    "see_before": [
+      13
+    ],
+    "sha256": "f29aeb44b359b68e8be4dbec4672e4e405676945b8260da80f9058ace122facf",
+    "size": 7336,
+    "preset": false,
+    "purpose_tr": "Eksik alt pencerelerde ortalamaları incele"
+  },
+  {
+    "order": 15,
+    "key": "D102",
+    "phase": "01",
+    "stage": "15",
+    "role": "inceleme",
+    "path": "src/01_data/15_Ortalama_Ortuk_Payda_Dogrulamasi.py",
+    "file": "15_Ortalama_Ortuk_Payda_Dogrulamasi.py",
+    "cells": [
+      16
+    ],
+    "see_before": [
+      14
+    ],
+    "sha256": "4f306603e36ceb45328b489899e9ed02b55223d2808ba5a699577973c23b8013",
+    "size": 7571,
+    "preset": false,
+    "purpose_tr": "Ortalama değişkenlerinin örtük paydasını denetle"
+  },
+  {
+    "order": 16,
+    "key": "D101",
+    "phase": "01",
+    "stage": "16",
+    "role": "inceleme",
+    "path": "src/01_data/16_Capraz_Degisken_Payda_Dogrulamasi.py",
+    "file": "16_Capraz_Degisken_Payda_Dogrulamasi.py",
+    "cells": [
+      17
+    ],
+    "see_before": [
+      15
+    ],
+    "sha256": "bb6b5c6f91eae5c830967b5b412c8258ffc015cc4fc54c98fa6a4811e38a0840",
+    "size": 8174,
+    "preset": false,
+    "purpose_tr": "Paydaları değişkenler arasında karşılaştır"
+  },
+  {
+    "order": 17,
+    "key": "D100",
+    "phase": "01",
+    "stage": "17",
+    "role": "inceleme",
+    "path": "src/01_data/17_Payda_Tam_Sayi_ve_Istisna_Analizi.py",
+    "file": "17_Payda_Tam_Sayi_ve_Istisna_Analizi.py",
+    "cells": [
+      18
+    ],
+    "see_before": [
+      16
+    ],
+    "sha256": "1f95192cb67c156e18d281898069957cdffc59d671c1cece97130c1ebeb47dd8",
+    "size": 9235,
+    "preset": false,
+    "purpose_tr": "Tam sayı paydaları ve istisnaları incele"
+  },
+  {
+    "order": 18,
+    "key": "D099",
+    "phase": "01",
+    "stage": "18",
+    "role": "inceleme",
+    "path": "src/01_data/18_Yuvarlama_Araliklari_ve_Payda_Toplamsalligi.py",
+    "file": "18_Yuvarlama_Araliklari_ve_Payda_Toplamsalligi.py",
+    "cells": [
+      19
+    ],
+    "see_before": [
+      17
+    ],
+    "sha256": "505f83647123b648757c510a03b3f4b03314b1b0e24b12b5faecd047b5ee5ae9",
+    "size": 9769,
+    "preset": false,
+    "purpose_tr": "Yuvarlama aralıklarını ve payda toplamlarını kontrol et"
+  },
+  {
+    "order": 19,
+    "key": "D098",
+    "phase": "01",
+    "stage": "19",
+    "role": "inceleme",
+    "path": "src/01_data/19_Saatlik_Haftalik_Trafik_Oruntuleri.py",
+    "file": "19_Saatlik_Haftalik_Trafik_Oruntuleri.py",
+    "cells": [
+      20
+    ],
+    "see_before": [
+      18
+    ],
+    "sha256": "20c78716810619fe0e228de67684669500915c5e3d52f6bd90f56535637d4cb7",
+    "size": 8575,
+    "preset": false,
+    "purpose_tr": "Saatlik ve haftalık trafik örüntülerini çıkar"
+  },
+  {
+    "order": 20,
+    "key": "D097",
+    "phase": "01",
+    "stage": "20",
+    "role": "inceleme",
+    "path": "src/01_data/20_Aylik_Trafik_Profili_ve_Donemsel_Degisim.py",
+    "file": "20_Aylik_Trafik_Profili_ve_Donemsel_Degisim.py",
+    "cells": [
+      21
+    ],
+    "see_before": [
+      19
+    ],
+    "sha256": "b5c1fcbd51a56fccce2742d94299ecab4306076ae2ad101cd642f84ce04e0df3",
+    "size": 12705,
+    "preset": false,
+    "purpose_tr": "Aylık trafik profillerini karşılaştır"
+  },
+  {
+    "order": 21,
+    "key": "D096",
+    "phase": "01",
+    "stage": "21",
+    "role": "inceleme",
+    "path": "src/01_data/21_Ardisik_Aylarda_Takvim_Dengeli_Degisim_Denetimi.py",
+    "file": "21_Ardisik_Aylarda_Takvim_Dengeli_Degisim_Denetimi.py",
+    "cells": [
+      22
+    ],
+    "see_before": [
+      20
+    ],
+    "sha256": "78d648be2cdfa51726ea6759dcf3eb327cf59f84e96daeb890f0bcc9a30f28f3",
+    "size": 13014,
+    "preset": false,
+    "purpose_tr": "Ardışık aylarda takvim etkisini kontrol et"
+  },
+  {
+    "order": 22,
+    "key": "D095",
+    "phase": "01",
+    "stage": "22",
+    "role": "inceleme",
+    "path": "src/01_data/22_Cekya_Tatil_Takvimi_ve_Trafik_Duyarlilik_Analizi.py",
+    "file": "22_Cekya_Tatil_Takvimi_ve_Trafik_Duyarlilik_Analizi.py",
+    "cells": [
+      23
+    ],
+    "see_before": [
+      20,
+      21
+    ],
+    "sha256": "5953876ea9c67142213159998a46cd8ad75ea2a1ebf8143bc9e0c9c57bddad71",
+    "size": 12757,
+    "preset": false,
+    "purpose_tr": "Çekya tatil takvimine duyarlılığı incele"
+  },
+  {
+    "order": 23,
+    "key": "D094",
+    "phase": "01",
+    "stage": "23",
+    "role": "inceleme",
+    "path": "src/01_data/23_Tatil_Kosullu_Eslesik_Takvim_ve_Haftalik_Sureklilik.py",
+    "file": "23_Tatil_Kosullu_Eslesik_Takvim_ve_Haftalik_Sureklilik.py",
+    "cells": [
+      24
+    ],
+    "see_before": [
+      21,
+      22
+    ],
+    "sha256": "5fd2ca478da3bc4de81c9d7f96aecce1867478f4e6e5ae813157e9e3000f6158",
+    "size": 14037,
+    "preset": false,
+    "purpose_tr": "Tatil ve haftanın günü etkilerini eşleştir"
+  },
+  {
+    "order": 24,
+    "key": "D093",
+    "phase": "01",
+    "stage": "24",
+    "role": "inceleme",
+    "path": "src/01_data/24_Dissal_Olay_Envanteri_ve_Zaman_Eslestirmesi.py",
+    "file": "24_Dissal_Olay_Envanteri_ve_Zaman_Eslestirmesi.py",
+    "cells": [
+      25
+    ],
+    "see_before": [
+      22,
+      23
+    ],
+    "sha256": "d4b531ca9d0a5b5b09af89252d33cb47e2bc8a2244f9a5a77bbf79b6f4c7df98",
+    "size": 10243,
+    "preset": false,
+    "purpose_tr": "Dış olayları zaman çizelgesine yerleştir"
+  },
+  {
+    "order": 25,
+    "key": "D092",
+    "phase": "02",
+    "stage": "25",
+    "role": "analiz",
+    "path": "src/02_hourly/25_Deney_Protokolu_ve_Kronolojik_Bolunme.py",
+    "file": "25_Deney_Protokolu_ve_Kronolojik_Bolunme.py",
+    "cells": [
+      26
+    ],
+    "see_before": [
+      24
+    ],
+    "sha256": "85775aed4e7d7ec8c2884911a879239709f54e817b23fda9ee89d5fb2d4c7078",
+    "size": 11725,
+    "preset": false,
+    "purpose_tr": "Saatlik deneyin kronolojik bölmesini tanımla"
+  },
+  {
+    "order": 26,
+    "key": "D091",
+    "phase": "02",
+    "stage": "26",
+    "role": "deney",
+    "path": "src/02_hourly/26_Ilk_Tahmin_Baseline_Egitim_Dogrulama.py",
+    "file": "26_Ilk_Tahmin_Baseline_Egitim_Dogrulama.py",
+    "cells": [
+      28
+    ],
+    "see_before": [
+      25
+    ],
+    "sha256": "a71922eca62f4c785c950054c24b1e0248220ac1c54ec33073a90dfcafeba7df",
+    "size": 13908,
+    "preset": false,
+    "purpose_tr": "İlk temel modelleri eğitim ve doğrulamada incele"
+  },
+  {
+    "order": 27,
+    "key": "D090",
+    "phase": "02",
+    "stage": "27",
+    "role": "analiz",
+    "path": "src/02_hourly/27_Ridge_Son_Saat_Naive_Eslesik_Tutarlilik.py",
+    "file": "27_Ridge_Son_Saat_Naive_Eslesik_Tutarlilik.py",
+    "cells": [
+      29
+    ],
+    "see_before": [
+      26
+    ],
+    "sha256": "1dc1f53e2355efbf299931c69ec8584bebb10fef95ced4f69f252b8be69507ef",
+    "size": 6644,
+    "preset": false,
+    "purpose_tr": "Ridge ve son saat tahminlerini eşleştir"
+  },
+  {
+    "order": 28,
+    "key": "D089",
+    "phase": "02",
+    "stage": "28",
+    "role": "analiz",
+    "path": "src/02_hourly/28_Ridge_Son_Saat_Haftalik_Kararlilik.py",
+    "file": "28_Ridge_Son_Saat_Haftalik_Kararlilik.py",
+    "cells": [
+      30
+    ],
+    "see_before": [
+      26,
+      27
+    ],
+    "sha256": "27b3a53c00557070320078c98178b4e8a5334d60c16c860d764f88ccfb6a18aa",
+    "size": 18501,
+    "preset": false,
+    "purpose_tr": "Ridge ile son saatin haftalık kararlılığını karşılaştır"
+  },
+  {
+    "order": 29,
+    "key": "D088",
+    "phase": "02",
+    "stage": "29",
+    "role": "pilot",
+    "path": "src/02_hourly/29_Gecmis_Hata_Tetiklemeli_Yeniden_Egitim_Pilotu.py",
+    "file": "29_Gecmis_Hata_Tetiklemeli_Yeniden_Egitim_Pilotu.py",
+    "cells": [
+      31
+    ],
+    "see_before": [
+      26,
+      28
+    ],
+    "sha256": "2dbb50317228d48b465134b70e75c4f63a8ffeae7e74fa97f94ddb03a404727c",
+    "size": 17750,
+    "preset": false,
+    "purpose_tr": "Geçmiş hataya göre yeniden eğitimi dene"
+  },
+  {
+    "order": 30,
+    "key": "D087",
+    "phase": "02",
+    "stage": "30",
+    "role": "deney",
+    "path": "src/02_hourly/30_Model_Yasi_Performans_Kaybi_ve_Aylik_Yeniden_Egitim.py",
+    "file": "30_Model_Yasi_Performans_Kaybi_ve_Aylik_Yeniden_Egitim.py",
+    "cells": [
+      32
+    ],
+    "see_before": [
+      25,
+      29
+    ],
+    "sha256": "9912eb10f398f2d60ac64ee710ba0d7f4af39e4b9d61be554430e7f5394488b4",
+    "size": 18664,
+    "preset": false,
+    "purpose_tr": "Model yaşını ve aylık yeniden eğitimi incele"
+  },
+  {
+    "order": 31,
+    "key": "D086",
+    "phase": "02",
+    "stage": "31",
+    "role": "analiz",
+    "path": "src/02_hourly/31_Trafik_Dagilimi_Degisimi_ve_Tahmin_Hatasi_Iliskisi.py",
+    "file": "31_Trafik_Dagilimi_Degisimi_ve_Tahmin_Hatasi_Iliskisi.py",
+    "cells": [
+      33
+    ],
+    "see_before": [
+      30
+    ],
+    "sha256": "6c6e3e5b6d301c67abbc5bf68e856486e02d29ea7da7baee30af86489f33b965",
+    "size": 16608,
+    "preset": false,
+    "purpose_tr": "Trafik dağılımı ile tahmin hatasını karşılaştır"
+  },
+  {
+    "order": 32,
+    "key": "D085",
+    "phase": "02",
+    "stage": "32",
+    "role": "analiz",
+    "path": "src/02_hourly/32_Kosullu_Trafik_Iliskisi_Degisimi_ve_Model_Hatasi.py",
+    "file": "32_Kosullu_Trafik_Iliskisi_Degisimi_ve_Model_Hatasi.py",
+    "cells": [
+      34
+    ],
+    "see_before": [
+      31
+    ],
+    "sha256": "4102f08072125813c563627725ac257c4633ad12b4eaf2014e2d0c5e9f53f862",
+    "size": 15633,
+    "preset": false,
+    "purpose_tr": "Koşullu trafik ilişkisi ve hata değişimini incele"
+  },
+  {
+    "order": 33,
+    "key": "D084",
+    "phase": "02",
+    "stage": "34",
+    "role": "pilot",
+    "path": "src/02_hourly/34_Ridge_ve_Gradient_Boosting_Zamansal_Genelleme_Pilotu.py",
+    "file": "34_Ridge_ve_Gradient_Boosting_Zamansal_Genelleme_Pilotu.py",
+    "cells": [
+      35
+    ],
+    "see_before": [
+      30
+    ],
+    "sha256": "52795cf4f4cb0748ecffd72ddd03ada35e3bd559fa62e8b69af60d5f1b036b00",
+    "size": 17710,
+    "preset": false,
+    "purpose_tr": "Ridge ve ağaç modelleriyle zaman pilotunu incele"
+  },
+  {
+    "order": 34,
+    "key": "D083",
+    "phase": "02",
+    "stage": "35",
+    "role": "analiz",
+    "path": "src/02_hourly/35_Ridge_ve_Gradient_Boosting_276_Kurum_Karsilastirmasi.py",
+    "file": "35_Ridge_ve_Gradient_Boosting_276_Kurum_Karsilastirmasi.py",
+    "cells": [
+      36
+    ],
+    "see_before": [
+      33
+    ],
+    "sha256": "8b02117543f8eb60e40a6dcf3d9d1419dad8b46e5271b8b25550774c83a64bf5",
+    "size": 19714,
+    "preset": false,
+    "purpose_tr": "276 kurumda iki yaklaşımı karşılaştır"
+  },
+  {
+    "order": 35,
+    "key": "D082",
+    "phase": "02",
+    "stage": "36",
+    "role": "deney",
+    "path": "src/02_hourly/36_HGB_Sabit_ve_Aylik_Yeniden_Egitim_276_Kurum.py",
+    "file": "36_HGB_Sabit_ve_Aylik_Yeniden_Egitim_276_Kurum.py",
+    "cells": [
+      37
+    ],
+    "see_before": [
+      34
+    ],
+    "sha256": "5e9cf0f579780cf9d939ef87ad4baeee42d2766017a9c5567612909448af4569",
+    "size": 23800,
+    "preset": false,
+    "purpose_tr": "HGB için sabit ve aylık eğitimi karşılaştır"
+  },
+  {
+    "order": 36,
+    "key": "D081",
+    "phase": "02",
+    "stage": "37",
+    "role": "analiz",
+    "path": "src/02_hourly/37_AS1_AS2_AS3_Butunlesik_Dort_Strateji_Degerlendirmesi.py",
+    "file": "37_AS1_AS2_AS3_Butunlesik_Dort_Strateji_Degerlendirmesi.py",
+    "cells": [
+      38
+    ],
+    "see_before": [
+      30,
+      35
+    ],
+    "sha256": "6f6f530b0fd2065adada9714d68493764c6a7726600690a4af4a70ca65557962",
+    "size": 13793,
+    "preset": false,
+    "purpose_tr": "Dört stratejinin sonuçlarını birleştir"
+  },
+  {
+    "order": 37,
+    "key": "D078",
+    "phase": "02",
+    "stage": "39",
+    "role": "kilitli",
+    "path": "src/02_hourly/39_Dort_Strateji_Bagimsiz_Kronolojik_Test.py",
+    "file": "39_Dort_Strateji_Bagimsiz_Kronolojik_Test.py",
+    "cells": [],
+    "see_before": [
+      36
+    ],
+    "sha256": "513c9ff051bcb8095d6c15624255b26f936e34f051e8e0383a559a398462d60d",
+    "size": 22806,
+    "preset": false,
+    "purpose_tr": "Kilitli saatlik testin ilk kaynak dosyası"
+  },
+  {
+    "order": 38,
+    "key": "D077",
+    "phase": "02",
+    "stage": "40",
+    "role": "analiz",
+    "path": "src/02_hourly/40_31_32_Ortak_Hata_Degiskenleri_Korelasyon_Denetimi.py",
+    "file": "40_31_32_Ortak_Hata_Degiskenleri_Korelasyon_Denetimi.py",
+    "cells": [
+      43
+    ],
+    "see_before": [
+      31,
+      32
+    ],
+    "sha256": "2761349182a3084b52fe7ff85e47c95a30ba8d7da85d07315c120e13970acea9",
+    "size": 13580,
+    "preset": false,
+    "purpose_tr": "31 ve 32 için ortak hata değişkenlerini incele"
+  },
+  {
+    "order": 39,
+    "key": "D076",
+    "phase": "03",
+    "stage": "41",
+    "role": "denetim",
+    "path": "src/03_audits/41_Model_ve_Deney_Tekrarlanabilirlik_Denetimi.py",
+    "file": "41_Model_ve_Deney_Tekrarlanabilirlik_Denetimi.py",
+    "cells": [
+      44
+    ],
+    "see_before": [
+      37,
+      38
+    ],
+    "sha256": "33eb5307e40014db603bdfe7d51f6509e0199d6c5d48e5357eec59ec4031a09d",
+    "size": 17601,
+    "preset": false,
+    "purpose_tr": "Model ve deney kayıtlarının tekrarlanabilirliğini denetle"
+  },
+  {
+    "order": 40,
+    "key": "D072",
+    "phase": "03",
+    "stage": "42",
+    "role": "denetim",
+    "path": "src/03_audits/42_Rapor_Envanteri_Salt_Okunur.py",
+    "file": "42_Rapor_Envanteri_Salt_Okunur.py",
+    "cells": [
+      45
+    ],
+    "see_before": [
+      39
+    ],
+    "sha256": "da4ff7778f2f4f01364689083a7e72c043d1487bf156a1a1e315bd3f989915dd",
+    "size": 1922,
+    "preset": false,
+    "purpose_tr": "Kayıtlı raporları envantere al"
+  },
+  {
+    "order": 41,
+    "key": "D071",
+    "phase": "03",
+    "stage": "42",
+    "role": "denetim",
+    "path": "src/03_audits/42_Gercek_Rapor_Kanit_Paketi_Hazirla.py",
+    "file": "42_Gercek_Rapor_Kanit_Paketi_Hazirla.py",
+    "cells": [
+      46
+    ],
+    "see_before": [
+      40
+    ],
+    "sha256": "37a134da758160590b263e424bbcdf2a30f10a80b77cefe2580880d4b5b62b93",
+    "size": 6902,
+    "preset": false,
+    "purpose_tr": "Rapor kanıt paketini oluştur"
+  },
+  {
+    "order": 42,
+    "key": "Z4_007",
+    "phase": "03",
+    "stage": "43-hash",
+    "role": "denetim",
+    "path": "src/03_audits/43_Kayitli_Fit_ve_Hash_Sapma_Denetimi.py",
+    "file": "43_Kayitli_Fit_ve_Hash_Sapma_Denetimi.py",
+    "cells": [
+      47
+    ],
+    "see_before": [
+      39,
+      41
+    ],
+    "sha256": "7ea377a362f427eac473bca568298bbc8cd0880d542c3648a2b41a0ab4433528",
+    "size": 6650,
+    "preset": false,
+    "purpose_tr": "Kaydedilen eğitim ve dosya özetlerini karşılaştır"
+  },
+  {
+    "order": 43,
+    "key": "Z4_001",
+    "phase": "03",
+    "stage": "43-T30",
+    "role": "şablon",
+    "path": "src/03_audits/43_D30_DUZELTME_ORNEGI.py",
+    "file": "43_D30_DUZELTME_ORNEGI.py",
+    "cells": [
+      49
+    ],
+    "see_before": [
+      30
+    ],
+    "sha256": "b958369852c5c6b55bb684539d9b57ef844ee62135402f5baf578c32b70db054",
+    "size": 20686,
+    "preset": false,
+    "purpose_tr": "30. adımın düzeltme şablonu"
+  },
+  {
+    "order": 44,
+    "key": "Z4_003",
+    "phase": "03",
+    "stage": "43-T36",
+    "role": "şablon",
+    "path": "src/03_audits/43_D36_DUZELTME_ORNEGI.py",
+    "file": "43_D36_DUZELTME_ORNEGI.py",
+    "cells": [
+      49
+    ],
+    "see_before": [
+      35
+    ],
+    "sha256": "dde841fa13fae0dea5579bb5df7c3dfc7bbe7d8de2815971aa9ab796b1354083",
+    "size": 26019,
+    "preset": false,
+    "purpose_tr": "36. adımın düzeltme şablonu"
+  },
+  {
+    "order": 45,
+    "key": "Z4_006",
+    "phase": "03",
+    "stage": "43-D39",
+    "role": "arşiv",
+    "path": "archive/43_reference_only/43_D39_SADECE_ARSIVLIK_DUZELTME_ORNEGI_CALISTIRILMAZ.py",
+    "file": "43_D39_SADECE_ARSIVLIK_DUZELTME_ORNEGI_CALISTIRILMAZ.py",
+    "cells": [],
+    "see_before": [
+      37
+    ],
+    "sha256": "c569f632aead961ad0ba2e72f410f09b2f6e950a9a23005b5e12388961a8a8e8",
+    "size": 22413,
+    "preset": false,
+    "purpose_tr": "39 için arşiv örneği, çalıştırma"
+  },
+  {
+    "order": 46,
+    "key": "D068",
+    "phase": "03",
+    "stage": "43",
+    "role": "yönetici",
+    "path": "src/03_audits/43_Tek_Komut_Sirali_Duzeltme_Calistiricisi.py",
+    "file": "43_Tek_Komut_Sirali_Duzeltme_Calistiricisi.py",
+    "cells": [
+      49
+    ],
+    "see_before": [
+      42,
+      43,
+      44
+    ],
+    "sha256": "5e2d9d9479c746f53dd7fb95181aaf395eba407ae538e6bca00e783f52a76270",
+    "size": 12326,
+    "preset": false,
+    "purpose_tr": "Düzeltme dosyalarını birlikte yöneten betik"
+  },
+  {
+    "order": 47,
+    "key": "O03",
+    "phase": "03",
+    "stage": "43-D30",
+    "role": "çıktı",
+    "path": "archive/43_generated/43_Birlesik_D30.py",
+    "file": "43_Birlesik_D30.py",
+    "cells": [
+      49
+    ],
+    "see_before": [
+      46
+    ],
+    "sha256": "091f797ab887cf5245c2b265b2466331d1ac5846bd53c6dfcb73cfc4189354be",
+    "size": 20583,
+    "preset": false,
+    "purpose_tr": "30 için oluşturulmuş birleşik çıktı"
+  },
+  {
+    "order": 48,
+    "key": "O02",
+    "phase": "03",
+    "stage": "43-D36",
+    "role": "çıktı",
+    "path": "archive/43_generated/43_Birlesik_D36.py",
+    "file": "43_Birlesik_D36.py",
+    "cells": [
+      49
+    ],
+    "see_before": [
+      46
+    ],
+    "sha256": "0a2dbf70fd5ec58ed8d6d9b5cc7feb76719bb5e7f7ce40db9f53607de20e3030",
+    "size": 26022,
+    "preset": false,
+    "purpose_tr": "36 için oluşturulmuş birleşik çıktı"
+  },
+  {
+    "order": 49,
+    "key": "D067",
+    "phase": "04",
+    "stage": "47.01",
+    "role": "denetim",
+    "path": "src/04_panel/47_01_Saat_Hafta_Ay_Veri_ve_Bolunme_Denetimi.py",
+    "file": "47_01_Saat_Hafta_Ay_Veri_ve_Bolunme_Denetimi.py",
+    "cells": [
+      51
+    ],
+    "see_before": [],
+    "sha256": "34be8ccf9ceb00ac1c8770b35520c970785618227764d877f137dda2a82828d7",
+    "size": 17857,
+    "preset": true,
+    "purpose_tr": "Saat, hafta ve ay hedeflerinin bölmesini incele"
+  },
+  {
+    "order": 50,
+    "key": "D066",
+    "phase": "04",
+    "stage": "47.02",
+    "role": "eski",
+    "path": "archive/versions/47_02_10dk_1saat_1gun_Kaynak_ve_Tutarlilik_Denetimi.py",
+    "file": "47_02_10dk_1saat_1gun_Kaynak_ve_Tutarlilik_Denetimi.py",
+    "cells": [
+      52
+    ],
+    "see_before": [
+      49
+    ],
+    "sha256": "232238be99b788a4923b18a4a4197e863fda47684be1f70c33967554ef99eaa2",
+    "size": 12421,
+    "preset": true,
+    "purpose_tr": "Üç çözünürlüğün ilk denetim sürümü"
+  },
+  {
+    "order": 51,
+    "key": "D065",
+    "phase": "04",
+    "stage": "47.02",
+    "role": "denetim",
+    "path": "src/04_panel/47_02_10dk_1saat_1gun_Kaynak_ve_Tutarlilik_Denetimi_DUZELTILMIS.py",
+    "file": "47_02_10dk_1saat_1gun_Kaynak_ve_Tutarlilik_Denetimi_DUZELTILMIS.py",
+    "cells": [
+      53
+    ],
+    "see_before": [
+      49
+    ],
+    "sha256": "3d432adacd9ebf1dd8ab84d0e264e383fe4767a5635ca761f2e8d855a3937f54",
+    "size": 15139,
+    "preset": true,
+    "purpose_tr": "Düzeltilmiş kaynak tutarlılığı denetimi"
+  },
+  {
+    "order": 52,
+    "key": "D064",
+    "phase": "04",
+    "stage": "47.02 EK",
+    "role": "denetim",
+    "path": "src/04_panel/47_02_EK_Zaman_Gecisleri_ve_Toplulastirma_Denetimi.py",
+    "file": "47_02_EK_Zaman_Gecisleri_ve_Toplulastirma_Denetimi.py",
+    "cells": [
+      54
+    ],
+    "see_before": [
+      51
+    ],
+    "sha256": "5d797285b7d649b9c2db824a79c7d05523646b64e211bde9c8bb7813210d4f36",
+    "size": 18586,
+    "preset": false,
+    "purpose_tr": "Saat geçişleri ve toplulaştırma kontrolü"
+  },
+  {
+    "order": 53,
+    "key": "D063",
+    "phase": "04",
+    "stage": "47.03",
+    "role": "denetim",
+    "path": "src/04_panel/47_03_YENI_Kurum_Gun_Hafta_Metrik_Uygunluk_Denetimi.py",
+    "file": "47_03_YENI_Kurum_Gun_Hafta_Metrik_Uygunluk_Denetimi.py",
+    "cells": [
+      56
+    ],
+    "see_before": [
+      52
+    ],
+    "sha256": "7abce6f6c14329fc3bf4d2bf1ea79a7a7547f7686f54ab2aba0430d203d36c63",
+    "size": 26887,
+    "preset": false,
+    "purpose_tr": "Kurum, gün, hafta ve ölçüt uygunluğunu denetle"
+  },
+  {
+    "order": 54,
+    "key": "D062",
+    "phase": "04",
+    "stage": "47.04A",
+    "role": "denetim",
+    "path": "src/04_panel/47_04_Tek_Tahmin_Baslangici_Ortak_Maske_Denetimi.py",
+    "file": "47_04_Tek_Tahmin_Baslangici_Ortak_Maske_Denetimi.py",
+    "cells": [
+      57
+    ],
+    "see_before": [
+      53
+    ],
+    "sha256": "56e4e240a0046084ecb85107daafac4f9a7b884bdaeb146de8d65b85eddd45f1",
+    "size": 14336,
+    "preset": true,
+    "purpose_tr": "Ortak kurum ve hafta maskesini oluştur"
+  },
+  {
+    "order": 55,
+    "key": "D061",
+    "phase": "04",
+    "stage": "47.04B",
+    "role": "pilot + tam",
+    "path": "src/04_panel/47_04B_Ridge_Tek_Tau_Pilot.py",
+    "file": "47_04B_Ridge_Tek_Tau_Pilot.py",
+    "cells": [
+      58,
+      59,
+      60
+    ],
+    "see_before": [
+      54
+    ],
+    "sha256": "4cd31ee102be85f06e6508747ec40d01caffae62c0ee9eaa70e918d4f901d9e6",
+    "size": 22716,
+    "preset": true,
+    "purpose_tr": "Ridge pilotlarını ve tam doğrulamayı yürüt"
+  },
+  {
+    "order": 56,
+    "key": "D060",
+    "phase": "04",
+    "stage": "47.04C",
+    "role": "denetim",
+    "path": "src/04_panel/47_04C_Ridge_270_Kurum_Detayli_Sonuc_Denetimi.py",
+    "file": "47_04C_Ridge_270_Kurum_Detayli_Sonuc_Denetimi.py",
+    "cells": [
+      61
+    ],
+    "see_before": [
+      55
+    ],
+    "sha256": "2bf665c5a75460674313a2256a6d5c254ca284b800021a39e35b5ee30fa1800d",
+    "size": 16434,
+    "preset": false,
+    "purpose_tr": "Ridge sonuçlarını kurum bazında denetle"
+  },
+  {
+    "order": 57,
+    "key": "D028",
+    "phase": "05",
+    "stage": "47.03B",
+    "role": "deney",
+    "path": "src/05_design/47_03B_Yerel_Global_Mimari_ve_Egitim_On_Denetimi.py",
+    "file": "47_03B_Yerel_Global_Mimari_ve_Egitim_On_Denetimi.py",
+    "cells": [
+      62,
+      97
+    ],
+    "see_before": [
+      54
+    ],
+    "sha256": "9fe3c337980e2ca51b64ef0d12d2c904496a159281fc2e9b7aaecd8a1df4e2dd",
+    "size": 22777,
+    "preset": true,
+    "purpose_tr": "Ortak maskeyle yerel ve global tasarımı denetle"
+  },
+  {
+    "order": 58,
+    "key": "D059",
+    "phase": "05",
+    "stage": "47.03C",
+    "role": "deney",
+    "path": "src/05_design/47_03C_Global_Train_Window_ve_Dengeli_Ornekleme_Denetimi.py",
+    "file": "47_03C_Global_Train_Window_ve_Dengeli_Ornekleme_Denetimi.py",
+    "cells": [
+      63
+    ],
+    "see_before": [
+      57
+    ],
+    "sha256": "ba85b760bc69f2f77a3070f1e38fe8d2e606f2efb0bfa047f147128d92be0349",
+    "size": 17170,
+    "preset": true,
+    "purpose_tr": "Global eğitim pencerelerini ve örneklemeyi incele"
+  },
+  {
+    "order": 59,
+    "key": "D057",
+    "phase": "05",
+    "stage": "47.03D",
+    "role": "denetim",
+    "path": "src/05_design/47_03D_Global_PyTorch_Lazy_Loader_ve_Dengeli_Batch_Denetimi.py",
+    "file": "47_03D_Global_PyTorch_Lazy_Loader_ve_Dengeli_Batch_Denetimi.py",
+    "cells": [
+      64
+    ],
+    "see_before": [
+      57,
+      58
+    ],
+    "sha256": "c03f0b34251702a75086c5e01d9be72a18c0679415bd60b4c6c4541380875181",
+    "size": 19781,
+    "preset": true,
+    "purpose_tr": "PyTorch veri yükleyicisini denetle"
+  },
+  {
+    "order": 60,
+    "key": "D056",
+    "phase": "05",
+    "stage": "47.03E",
+    "role": "ön deney",
+    "path": "src/05_design/47_03E_Global_LSTM_GRU_GPU_Smoke_Egitimi.py",
+    "file": "47_03E_Global_LSTM_GRU_GPU_Smoke_Egitimi.py",
+    "cells": [
+      65
+    ],
+    "see_before": [
+      57,
+      58
+    ],
+    "sha256": "b90a7f62bb1397215018cbd679da0f7aa60d012c6fba73144e7e7251c4123ab8",
+    "size": 15982,
+    "preset": false,
+    "purpose_tr": "LSTM ve GRU için kısa GPU eğitimi"
+  },
+  {
+    "order": 61,
+    "key": "D055",
+    "phase": "05",
+    "stage": "47.03F",
+    "role": "ön deney",
+    "path": "src/05_design/47_03F_Global_LSTM_GRU_Coklu_Pencere_GPU_Egitim_On_Deneyi.py",
+    "file": "47_03F_Global_LSTM_GRU_Coklu_Pencere_GPU_Egitim_On_Deneyi.py",
+    "cells": [
+      66
+    ],
+    "see_before": [
+      60
+    ],
+    "sha256": "e870e62451d024ded04fffedc5e3421ded9c0931f9b9559147b9d39b1f1f8f69",
+    "size": 19213,
+    "preset": false,
+    "purpose_tr": "Birden fazla pencerede GPU eğitimi"
+  },
+  {
+    "order": 62,
+    "key": "D054",
+    "phase": "05",
+    "stage": "47.03G",
+    "role": "ön deney",
+    "path": "src/05_design/47_03G_Global_LSTM_GRU_Genisletilmis_GPU_Egitim_Ic_Denetimi.py",
+    "file": "47_03G_Global_LSTM_GRU_Genisletilmis_GPU_Egitim_Ic_Denetimi.py",
+    "cells": [
+      67
+    ],
+    "see_before": [
+      61
+    ],
+    "sha256": "510895fde280de97a4446a09dacf0c7b22ad9ea07725ab0ef1787209bfc84fe9",
+    "size": 17227,
+    "preset": false,
+    "purpose_tr": "Genişletilmiş eğitim sırasında iç denetim"
+  },
+  {
+    "order": 63,
+    "key": "D058",
+    "phase": "05",
+    "stage": "47.04D",
+    "role": "pilot",
+    "path": "src/05_design/47_04D_Global_LSTM_GRU_Gunluk_Direkt_7Gun_Pilot.py",
+    "file": "47_04D_Global_LSTM_GRU_Gunluk_Direkt_7Gun_Pilot.py",
+    "cells": [
+      68,
+      97
+    ],
+    "see_before": [
+      57,
+      55
+    ],
+    "sha256": "cd3590504a4c5032572c6d132871458d5691a35fe9f0b1b6d75a926ba9aa6f0c",
+    "size": 28919,
+    "preset": true,
+    "purpose_tr": "Günlük global yedi çıkışlı pilot"
+  },
+  {
+    "order": 64,
+    "key": "D053",
+    "phase": "05",
+    "stage": "47.04E",
+    "role": "deney",
+    "path": "src/05_design/47_04E_Global_Yerel_Eslesik_Profil_ve_Ufuk_Denetimi.py",
+    "file": "47_04E_Global_Yerel_Eslesik_Profil_ve_Ufuk_Denetimi.py",
+    "cells": [
+      69
+    ],
+    "see_before": [
+      63,
+      55
+    ],
+    "sha256": "126d500cfa38b6fd5feb539a01e105abe932b435636464ab0592771ec27ba92a",
+    "size": 18287,
+    "preset": false,
+    "purpose_tr": "Eşleştirilmiş profil ve ufuk karşılaştırması"
+  },
+  {
+    "order": 65,
+    "key": "D052",
+    "phase": "05",
+    "stage": "47.04F",
+    "role": "deney",
+    "path": "src/05_design/47_04F_Profil_Hacim_Ufuk_Hafta_Ayrintili_Sonuc_Incelemesi.py",
+    "file": "47_04F_Profil_Hacim_Ufuk_Hafta_Ayrintili_Sonuc_Incelemesi.py",
+    "cells": [
+      71
+    ],
+    "see_before": [
+      64
+    ],
+    "sha256": "5afa456e61be1ea9719893c07b28d0b1134da9b94dbf279ffa4ab2dcb2a65940",
+    "size": 17167,
+    "preset": false,
+    "purpose_tr": "Profilleri hacim, ufuk ve hafta bazında incele"
+  },
+  {
+    "order": 66,
+    "key": "D051",
+    "phase": "06",
+    "stage": "47.04G",
+    "role": "pilot",
+    "path": "src/06_local/47_04G_HGB_Yerel_Tek_Tau_Teknik_Pilot.py",
+    "file": "47_04G_HGB_Yerel_Tek_Tau_Teknik_Pilot.py",
+    "cells": [
+      72,
+      73
+    ],
+    "see_before": [
+      55
+    ],
+    "sha256": "77242c864861c0db9d416b61fb3b9171f875f4558cc103128a9312495b8eb519",
+    "size": 19396,
+    "preset": true,
+    "purpose_tr": "HGB için teknik pilot"
+  },
+  {
+    "order": 67,
+    "key": "D050",
+    "phase": "06",
+    "stage": "47.04H",
+    "role": "deney",
+    "path": "src/06_local/47_04H_HGB_270_Kurum_Kesinti_Dayanikli_Tam_Deney.py",
+    "file": "47_04H_HGB_270_Kurum_Kesinti_Dayanikli_Tam_Deney.py",
+    "cells": [
+      74,
+      75
+    ],
+    "see_before": [
+      66
+    ],
+    "sha256": "cc69d67f7dbda4694f90c7940ced073544f705277a6f48a46bb8f3b83b95a7a4",
+    "size": 17143,
+    "preset": true,
+    "purpose_tr": "HGB için kesinti sonrası devam edebilen eğitim"
+  },
+  {
+    "order": 68,
+    "key": "D049",
+    "phase": "06",
+    "stage": "47.04I",
+    "role": "pilot",
+    "path": "src/06_local/47_04I_SARIMA_Yerel_Teknik_Fizibilite_Pilotu.py",
+    "file": "47_04I_SARIMA_Yerel_Teknik_Fizibilite_Pilotu.py",
+    "cells": [
+      76
+    ],
+    "see_before": [
+      55
+    ],
+    "sha256": "8ae21da28f32818b12f9e90e262eb9ded322598fbb550236fa24467c72d7930a",
+    "size": 23826,
+    "preset": true,
+    "purpose_tr": "SARIMA için teknik fizibilite"
+  },
+  {
+    "order": 69,
+    "key": "D048",
+    "phase": "06",
+    "stage": "47.04J",
+    "role": "pilot",
+    "path": "src/06_local/47_04J_SARIMA_10dk_Hafif_Mevsimsellik_Fizibilite.py",
+    "file": "47_04J_SARIMA_10dk_Hafif_Mevsimsellik_Fizibilite.py",
+    "cells": [
+      77
+    ],
+    "see_before": [
+      68
+    ],
+    "sha256": "d44fdb90475300cc3f0ecc62c26f70c41bb59a202ca237290b6d18bb47e3759b",
+    "size": 13645,
+    "preset": true,
+    "purpose_tr": "10 dakikalık SARIMA mevsimselliği"
+  },
+  {
+    "order": 70,
+    "key": "D047",
+    "phase": "06",
+    "stage": "47.04K",
+    "role": "pilot",
+    "path": "src/06_local/47_04K_SARIMA_5_Kurum_3_Olcek_Ortak_Maske_Pilotu.py",
+    "file": "47_04K_SARIMA_5_Kurum_3_Olcek_Ortak_Maske_Pilotu.py",
+    "cells": [
+      78
+    ],
+    "see_before": [
+      55,
+      69
+    ],
+    "sha256": "944ebc1ba4f3d921936a02b6c19c48775c8f52a7347e5b8e5c25477797fc3a50",
+    "size": 19703,
+    "preset": true,
+    "purpose_tr": "SARIMA için üç çözünürlükte pilot"
+  },
+  {
+    "order": 71,
+    "key": "D046",
+    "phase": "06",
+    "stage": "47.04L",
+    "role": "deney",
+    "path": "src/06_local/47_04L_SARIMA_270_Kurum_Kesinti_Dayanikli_Tam_Deney.py",
+    "file": "47_04L_SARIMA_270_Kurum_Kesinti_Dayanikli_Tam_Deney.py",
+    "cells": [
+      79,
+      80
+    ],
+    "see_before": [
+      70
+    ],
+    "sha256": "22c5252f15e4792d9970f4084d0cdc09ae99a04145209770ab4e8ab0de2cfe82",
+    "size": 19722,
+    "preset": true,
+    "purpose_tr": "SARIMA için kurum bazında tam deney"
+  },
+  {
+    "order": 72,
+    "key": "D045",
+    "phase": "06",
+    "stage": "47.04M",
+    "role": "denetim",
+    "path": "src/06_local/47_04M_SARIMA_5_Hata_Kok_Neden_ve_Maske_Denetimi.py",
+    "file": "47_04M_SARIMA_5_Hata_Kok_Neden_ve_Maske_Denetimi.py",
+    "cells": [
+      81
+    ],
+    "see_before": [
+      71
+    ],
+    "sha256": "c21a07a214b079778b3dd0120f3b57db709444176afab902185e111655b073c1",
+    "size": 10801,
+    "preset": false,
+    "purpose_tr": "SARIMA hata kayıtlarını ve maskeyi incele"
+  },
+  {
+    "order": 73,
+    "key": "D044",
+    "phase": "06",
+    "stage": "47.04N",
+    "role": "denetim",
+    "path": "src/06_local/47_04N_SARIMA_5_Yakinsama_Kurtarma_ve_Eslesik_Kapsam.py",
+    "file": "47_04N_SARIMA_5_Yakinsama_Kurtarma_ve_Eslesik_Kapsam.py",
+    "cells": [
+      82
+    ],
+    "see_before": [
+      71,
+      72
+    ],
+    "sha256": "be84d5458bd27a7cc7e815623d571d8ea7086520607cfcbe36d66de9117f2fd8",
+    "size": 23567,
+    "preset": true,
+    "purpose_tr": "Yakınsama sorunlarını ve eşleşmeyi denetle"
+  },
+  {
+    "order": 74,
+    "key": "D043",
+    "phase": "06",
+    "stage": "47.04O",
+    "role": "analiz",
+    "path": "src/06_local/47_04O_Yerel_Uc_Model_Eslesik_Metrik_ve_Ufuk_Denetimi.py",
+    "file": "47_04O_Yerel_Uc_Model_Eslesik_Metrik_ve_Ufuk_Denetimi.py",
+    "cells": [
+      83
+    ],
+    "see_before": [
+      55,
+      67,
+      73
+    ],
+    "sha256": "75625444c9a60c8b8cf89bd2bf24f1888a10797dca1a469746a93df1c521a6d4",
+    "size": 22124,
+    "preset": true,
+    "purpose_tr": "Üç yerel modeli aynı ufuklarda karşılaştır"
+  },
+  {
+    "order": 75,
+    "key": "D042",
+    "phase": "06",
+    "stage": "47.04P",
+    "role": "analiz",
+    "path": "src/06_local/47_04P_Yerel_Model_Eslesik_Fark_Belirsizlik_ve_Ufuk_Analizi.py",
+    "file": "47_04P_Yerel_Model_Eslesik_Fark_Belirsizlik_ve_Ufuk_Analizi.py",
+    "cells": [
+      84
+    ],
+    "see_before": [
+      74
+    ],
+    "sha256": "f9f1c070f06e0569956c59ca27c81b992641e6f9317ded7d02930a1c690e1429",
+    "size": 12407,
+    "preset": true,
+    "purpose_tr": "Eşleştirilmiş farkları ve belirsizliği incele"
+  },
+  {
+    "order": 76,
+    "key": "D041",
+    "phase": "06",
+    "stage": "47.04Q",
+    "role": "analiz",
+    "path": "src/06_local/47_04Q_Kurum_Etki_ve_Dengeli_Hafta_Duyarlilik_Analizi.py",
+    "file": "47_04Q_Kurum_Etki_ve_Dengeli_Hafta_Duyarlilik_Analizi.py",
+    "cells": [
+      85
+    ],
+    "see_before": [
+      74,
+      75
+    ],
+    "sha256": "04da6d13f761573ce95d842b03e2409166553a09c53d8810a5031ad27da0dcc6",
+    "size": 16324,
+    "preset": true,
+    "purpose_tr": "Kurum etkisini ve dengeli paneli incele"
+  },
+  {
+    "order": 77,
+    "key": "D039",
+    "phase": "07",
+    "stage": "47.04R",
+    "role": "pilot",
+    "path": "src/07_global/47_04R_Global_1Saat_LSTM_GRU_Direkt7_GPU_Teknik_Pilot.py",
+    "file": "47_04R_Global_1Saat_LSTM_GRU_Direkt7_GPU_Teknik_Pilot.py",
+    "cells": [
+      86
+    ],
+    "see_before": [
+      63
+    ],
+    "sha256": "ef86933a4dae656a8195fe6f1addbe641f7f14e40759ad4131c8f91cce2e7cd9",
+    "size": 20725,
+    "preset": false,
+    "purpose_tr": "Saatlik LSTM ve GRU için teknik pilot"
+  },
+  {
+    "order": 78,
+    "key": "D038",
+    "phase": "07",
+    "stage": "47.04S",
+    "role": "eğitim",
+    "path": "src/07_global/47_04S_Global_1Saat_LSTM_GRU_Esit_Butce_GPU.py",
+    "file": "47_04S_Global_1Saat_LSTM_GRU_Esit_Butce_GPU.py",
+    "cells": [
+      87
+    ],
+    "see_before": [
+      77,
+      63
+    ],
+    "sha256": "107368c734a2582ee59add4ad6312ca89cfadc51e820e673ee7341b674d0ca52",
+    "size": 21356,
+    "preset": true,
+    "purpose_tr": "Saatlik modeller için eşit bütçeli eğitim"
+  },
+  {
+    "order": 79,
+    "key": "D037",
+    "phase": "07",
+    "stage": "47.04T",
+    "role": "eski",
+    "path": "archive/versions/47_04T_Global_10Dakika_LSTM_GRU_Direkt7_GPU_Teknik_Pilot.py",
+    "file": "47_04T_Global_10Dakika_LSTM_GRU_Direkt7_GPU_Teknik_Pilot.py",
+    "cells": [
+      88
+    ],
+    "see_before": [
+      63
+    ],
+    "sha256": "ac7d1f8dc085b2efcdb74e50b3766ef7f58b9972584ee4f6c841658d10896370",
+    "size": 25025,
+    "preset": false,
+    "purpose_tr": "10 dakikalık pilotun ilk sürümü"
+  },
+  {
+    "order": 80,
+    "key": "D036",
+    "phase": "07",
+    "stage": "47.04T",
+    "role": "pilot",
+    "path": "src/07_global/47_04T_v1_2_Global_10Dakika_LSTM_GRU_Direkt7_GPU_Teknik_Pilot.py",
+    "file": "47_04T_v1_2_Global_10Dakika_LSTM_GRU_Direkt7_GPU_Teknik_Pilot.py",
+    "cells": [
+      89
+    ],
+    "see_before": [
+      63
+    ],
+    "sha256": "08f5b868f85da442dd823283e909abd4e95fbf6aa0a0c63b79959d83f369de82",
+    "size": 30080,
+    "preset": true,
+    "purpose_tr": "10 dakikalık pilotun v1.2 sürümü"
+  },
+  {
+    "order": 81,
+    "key": "D035",
+    "phase": "07",
+    "stage": "47.04U",
+    "role": "eğitim",
+    "path": "src/07_global/47_04U_Global_10Dakika_LSTM_GRU_Sabit_K_GPU.py",
+    "file": "47_04U_Global_10Dakika_LSTM_GRU_Sabit_K_GPU.py",
+    "cells": [
+      90
+    ],
+    "see_before": [
+      80,
+      63
+    ],
+    "sha256": "e1478e73fef97af5713ca0c40303f086cbeefb4dc210cebf6b2b0eecdda54c15",
+    "size": 31145,
+    "preset": false,
+    "purpose_tr": "10 dakikalık modelleri sabit K ile eğit"
+  },
+  {
+    "order": 82,
+    "key": "D034",
+    "phase": "07",
+    "stage": "47.04V",
+    "role": "analiz",
+    "path": "src/07_global/47_04V_Alti_Model_Uc_Olcek_Eslesik_Karsilastirma.py",
+    "file": "47_04V_Alti_Model_Uc_Olcek_Eslesik_Karsilastirma.py",
+    "cells": [
+      91
+    ],
+    "see_before": [
+      74,
+      63,
+      78,
+      81
+    ],
+    "sha256": "1f9062099b57b6cb2096c5f299a42ebfb405f206ae92bf4ea3f3c86178fdcb2e",
+    "size": 17604,
+    "preset": false,
+    "purpose_tr": "Altı modeli üç çözünürlükte eşleştir"
+  },
+  {
+    "order": 83,
+    "key": "D033",
+    "phase": "07",
+    "stage": "47.04W",
+    "role": "analiz",
+    "path": "src/07_global/47_04W_Alti_Model_Eslesik_Istatistiksel_Belirsizlik.py",
+    "file": "47_04W_Alti_Model_Eslesik_Istatistiksel_Belirsizlik.py",
+    "cells": [
+      92
+    ],
+    "see_before": [
+      82
+    ],
+    "sha256": "a7f37c9decfc139d81bfd93819585bafda4980efd7e010e0a1a84db5368a6ef5",
+    "size": 7169,
+    "preset": false,
+    "purpose_tr": "Eşleştirilmiş sonuçların belirsizliğini incele"
+  },
+  {
+    "order": 84,
+    "key": "D032",
+    "phase": "07",
+    "stage": "47.04X",
+    "role": "yardımcı",
+    "path": "src/07_global/47_04X_D_Ortak269_Worker.py",
+    "file": "47_04X_D_Ortak269_Worker.py",
+    "cells": [
+      93,
+      94
+    ],
+    "see_before": [
+      63
+    ],
+    "sha256": "fcb30bb1073d38536f36ef938b27fe432b58c3788881cb01c270d8275674460e",
+    "size": 29549,
+    "preset": true,
+    "purpose_tr": "Günlük yardımcı betik, 086 üzerinden çağrılır"
+  },
+  {
+    "order": 85,
+    "key": "D031",
+    "phase": "07",
+    "stage": "47.04X",
+    "role": "yardımcı",
+    "path": "src/07_global/47_04X_S_Ortak269_Worker.py",
+    "file": "47_04X_S_Ortak269_Worker.py",
+    "cells": [
+      93,
+      94
+    ],
+    "see_before": [
+      78,
+      63
+    ],
+    "sha256": "8a30bc5075c1795d90b61216c3e278520e74e67d7e5af906ea621683b670de58",
+    "size": 21777,
+    "preset": true,
+    "purpose_tr": "Saatlik yardımcı betik, 086 üzerinden çağrılır"
+  },
+  {
+    "order": 86,
+    "key": "D029",
+    "phase": "07",
+    "stage": "47.04X",
+    "role": "yönetici",
+    "path": "src/07_global/47_04X_Global_Ortak_269_Kurum_Kontrolu.py",
+    "file": "47_04X_Global_Ortak_269_Kurum_Kontrolu.py",
+    "cells": [
+      94
+    ],
+    "see_before": [
+      82,
+      81,
+      84,
+      85
+    ],
+    "sha256": "1d960a2b72cc938368a2c5811ed7cbeff43768637d060135481f5f3b886f111a",
+    "size": 8510,
+    "preset": false,
+    "purpose_tr": "Ortak 269 kurum kontrolünü yönet"
+  },
+  {
+    "order": 87,
+    "key": "D027",
+    "phase": "07",
+    "stage": "47.04Y",
+    "role": "deney",
+    "path": "src/07_global/47_04Y_Ortak_269_Kurum_Ortak_Egitim_Penceresi_Denetimi.py",
+    "file": "47_04Y_Ortak_269_Kurum_Ortak_Egitim_Penceresi_Denetimi.py",
+    "cells": [
+      96
+    ],
+    "see_before": [
+      57,
+      86
+    ],
+    "sha256": "f68fd3f0efaf2e9e83896dc9874cc0cb3b9ff1e1ea495509050dfe6a3eb7fc6d",
+    "size": 9652,
+    "preset": true,
+    "purpose_tr": "Ortak eğitim pencerelerini belirle"
+  },
+  {
+    "order": 88,
+    "key": "D026",
+    "phase": "07",
+    "stage": "47.04Z",
+    "role": "eğitim",
+    "path": "src/07_global/47_04Z_Global_Ortak_Pencere_Sabit_Sira_GPU.py",
+    "file": "47_04Z_Global_Ortak_Pencere_Sabit_Sira_GPU.py",
+    "cells": [
+      97
+    ],
+    "see_before": [
+      87,
+      63
+    ],
+    "sha256": "8f5214c969825eebf882f05bc5ef6edd2b93fae397e429ea61035dbc205ba37a",
+    "size": 16557,
+    "preset": true,
+    "purpose_tr": "Sabit sırayla ortak pencere eğitimi"
+  },
+  {
+    "order": 89,
+    "key": "D025",
+    "phase": "08",
+    "stage": "47.05A",
+    "role": "analiz",
+    "path": "src/08_strategy/47_05A_Yerel_Direct7_Recursive_Gunluk_Kontrolu.py",
+    "file": "47_05A_Yerel_Direct7_Recursive_Gunluk_Kontrolu.py",
+    "cells": [
+      98
+    ],
+    "see_before": [
+      88
+    ],
+    "sha256": "b3e2679dad27aad863d052d07f56890f2db8a185b7deefdcd448a7c167759722",
+    "size": 12064,
+    "preset": true,
+    "purpose_tr": "Yerel modellerde doğrudan ve özyinelemeli tahmin"
+  },
+  {
+    "order": 90,
+    "key": "D024",
+    "phase": "08",
+    "stage": "47.05B",
+    "role": "analiz",
+    "path": "src/08_strategy/47_05B_Strateji_Hata_Kok_Neden_Denetimi.py",
+    "file": "47_05B_Strateji_Hata_Kok_Neden_Denetimi.py",
+    "cells": [
+      99
+    ],
+    "see_before": [
+      89
+    ],
+    "sha256": "93986b7229651c6e6f10f2d16d10db24d8c9834ad1e65aa45b258d038ce4b402",
+    "size": 9981,
+    "preset": false,
+    "purpose_tr": "Strateji hatalarını incele"
+  },
+  {
+    "order": 91,
+    "key": "D023",
+    "phase": "08",
+    "stage": "47.05C",
+    "role": "analiz",
+    "path": "src/08_strategy/47_05C_Global_Gunluk_Recursive_MIMO_Kontrolu.py",
+    "file": "47_05C_Global_Gunluk_Recursive_MIMO_Kontrolu.py",
+    "cells": [
+      100
+    ],
+    "see_before": [
+      88
+    ],
+    "sha256": "e13daa91be9a876843582b72c1dd1ec2fa24812c7fe80abd1ffc4c3993991f7c",
+    "size": 21451,
+    "preset": true,
+    "purpose_tr": "Global özyinelemeli ve MIMO tahminler"
+  },
+  {
+    "order": 92,
+    "key": "D022",
+    "phase": "08",
+    "stage": "47.05D",
+    "role": "eğitim",
+    "path": "src/08_strategy/47_05D_Global_Coklu_Seed_Kararlilik_GPU.py",
+    "file": "47_05D_Global_Coklu_Seed_Kararlilik_GPU.py",
+    "cells": [
+      101
+    ],
+    "see_before": [
+      87,
+      88,
+      91
+    ],
+    "sha256": "e3b1e54a487e2b0a9461373522b97bd2bbf24f873e45efaea12f5da5b1281a48",
+    "size": 20300,
+    "preset": true,
+    "purpose_tr": "Birden çok tohumla global eğitim"
+  },
+  {
+    "order": 93,
+    "key": "D021",
+    "phase": "08",
+    "stage": "47.05E",
+    "role": "analiz",
+    "path": "src/08_strategy/47_05E_Guncel_Coklu_Seed_Eslesik_Istatistik.py",
+    "file": "47_05E_Guncel_Coklu_Seed_Eslesik_Istatistik.py",
+    "cells": [
+      102
+    ],
+    "see_before": [
+      82,
+      89,
+      92
+    ],
+    "sha256": "0b75893a7cacb3f8fa7b28b92564cfb83239f9c8a770d3139b89e734c74224f1",
+    "size": 9754,
+    "preset": true,
+    "purpose_tr": "Tohum sonuçlarını eşleştir ve karşılaştır"
+  },
+  {
+    "order": 94,
+    "key": "D020",
+    "phase": "08",
+    "stage": "47.05F",
+    "role": "analiz",
+    "path": "src/08_strategy/47_05F_Train_Kurum_Profili_Model_Basarisi.py",
+    "file": "47_05F_Train_Kurum_Profili_Model_Basarisi.py",
+    "cells": [
+      103
+    ],
+    "see_before": [
+      87,
+      93
+    ],
+    "sha256": "4913251e28a48edcab11190467376fc99665e7a3c706527c5f2dc667406ba520",
+    "size": 10444,
+    "preset": true,
+    "purpose_tr": "Eğitim profilleriyle başarı ilişkisini incele"
+  },
+  {
+    "order": 95,
+    "key": "D019",
+    "phase": "09",
+    "stage": "47.05G",
+    "role": "denetim",
+    "path": "src/09_protocol/47_05G_Tarihsel_Test_Oncesi_Protokol_Denetimi.py",
+    "file": "47_05G_Tarihsel_Test_Oncesi_Protokol_Denetimi.py",
+    "cells": [
+      104
+    ],
+    "see_before": [
+      94,
+      93
+    ],
+    "sha256": "1fb91c13196bf6d9295fa87366b8a4850ff618a43612e23e7a39fa2a8f3fa5f1",
+    "size": 11346,
+    "preset": true,
+    "purpose_tr": "Tarihsel test öncesi envanteri kontrol et"
+  },
+  {
+    "order": 96,
+    "key": "D040",
+    "phase": "09",
+    "stage": "47.05H",
+    "role": "denetim",
+    "path": "src/09_protocol/47_05H_Ridge_HGB_Dogrulama_Tekrar_Uretimi.py",
+    "file": "47_05H_Ridge_HGB_Dogrulama_Tekrar_Uretimi.py",
+    "cells": [
+      105
+    ],
+    "see_before": [
+      95,
+      55,
+      67
+    ],
+    "sha256": "38093988b921f9fd06fe9a34ce1a1b923dc032fdde9172480c29d22fa6e9b812",
+    "size": 13515,
+    "preset": true,
+    "purpose_tr": "Ridge ve HGB doğrulamasını yeniden üret"
+  },
+  {
+    "order": 97,
+    "key": "D018",
+    "phase": "09",
+    "stage": "47.05I",
+    "role": "kaynak",
+    "path": "src/09_protocol/47_05I_SARIMA_Dogrulama_Tekrar_Uretimi.py",
+    "file": "47_05I_SARIMA_Dogrulama_Tekrar_Uretimi.py",
+    "cells": [
+      106
+    ],
+    "see_before": [
+      96,
+      73
+    ],
+    "sha256": "fd813c262e5a205a6d13ddbc9b26ed0cb85ae5184f9a3285a61de7a0f82bfaf1",
+    "size": 15479,
+    "preset": true,
+    "purpose_tr": "SARIMA doğrulamasının kaynak sürümü"
+  },
+  {
+    "order": 98,
+    "key": "D017",
+    "phase": "09",
+    "stage": "47.05I",
+    "role": "tanı",
+    "path": "src/09_protocol/47_05I_v1_1_SARIMA_Tek_Gorev_Fark_Denetimi.py",
+    "file": "47_05I_v1_1_SARIMA_Tek_Gorev_Fark_Denetimi.py",
+    "cells": [
+      107
+    ],
+    "see_before": [
+      97
+    ],
+    "sha256": "e9d555a5a80671fe9a22c1c18e1af434357103e4d43cc35425b438ed892cb61d",
+    "size": 11494,
+    "preset": false,
+    "purpose_tr": "Tek bir görevdeki farkı denetle"
+  },
+  {
+    "order": 99,
+    "key": "D016",
+    "phase": "09",
+    "stage": "47.05I",
+    "role": "tanı",
+    "path": "src/09_protocol/47_05I_v1_2_SARIMA_Tekrar_Uretimi_Inceleme.py",
+    "file": "47_05I_v1_2_SARIMA_Tekrar_Uretimi_Inceleme.py",
+    "cells": [
+      108
+    ],
+    "see_before": [
+      97,
+      98
+    ],
+    "sha256": "86a30dd940d3a307a7a98849a010b54056a0b6d0156e87e1317ce06b2fcca64d",
+    "size": 20838,
+    "preset": true,
+    "purpose_tr": "Sapma kayıtlarını ve tekrar üretimi incele"
+  },
+  {
+    "order": 100,
+    "key": "D015",
+    "phase": "09",
+    "stage": "47.05I",
+    "role": "devam",
+    "path": "src/09_protocol/47_05I_v1_3_SARIMA_Yakinsama_Kurtarma_Devam.py",
+    "file": "47_05I_v1_3_SARIMA_Yakinsama_Kurtarma_Devam.py",
+    "cells": [
+      110
+    ],
+    "see_before": [
+      99
+    ],
+    "sha256": "c42b40146d93c6441574682459fe987b8d88e20d5aae1a8e0a44279a8d3d2e46",
+    "size": 26281,
+    "preset": true,
+    "purpose_tr": "Yakınsama sorunlarından sonra devam et"
+  },
+  {
+    "order": 101,
+    "key": "D014",
+    "phase": "09",
+    "stage": "47.05I",
+    "role": "denetim",
+    "path": "src/09_protocol/47_05I_v1_3_Manifest_Ortam_Denetimi.py",
+    "file": "47_05I_v1_3_Manifest_Ortam_Denetimi.py",
+    "cells": [
+      111
+    ],
+    "see_before": [
+      100
+    ],
+    "sha256": "9940f58df69f3b6a1d50221f21996090d3f0f235b1a72fc61e94322d2bc5f83e",
+    "size": 4234,
+    "preset": false,
+    "purpose_tr": "Ortam ve dosya listesini denetle"
+  },
+  {
+    "order": 102,
+    "key": "D013",
+    "phase": "09",
+    "stage": "47.05I",
+    "role": "denetim",
+    "path": "src/09_protocol/47_05I_v1_4_SARIMA_Python_Ortam_Gecisi_Devam.py",
+    "file": "47_05I_v1_4_SARIMA_Python_Ortam_Gecisi_Devam.py",
+    "cells": [
+      112
+    ],
+    "see_before": [
+      100,
+      101
+    ],
+    "sha256": "935d21ac91920c800d32f470bbfec34a865ed045e1291ac3e2d3aae7d396e085",
+    "size": 29001,
+    "preset": true,
+    "purpose_tr": "Python geçişi sonrası kayıtları koruyarak devam et"
+  },
+  {
+    "order": 103,
+    "key": "D012",
+    "phase": "09",
+    "stage": "47.05J",
+    "role": "denetim",
+    "path": "src/09_protocol/47_05J_Yerel_Strateji_Global_Checkpoint_Denetimi.py",
+    "file": "47_05J_Yerel_Strateji_Global_Checkpoint_Denetimi.py",
+    "cells": [
+      113,
+      132
+    ],
+    "see_before": [
+      95,
+      89,
+      92,
+      102
+    ],
+    "sha256": "1e94a799da04770118ed691e68d3a09de0df45775ad5f6079d24504329be4a72",
+    "size": 21226,
+    "preset": true,
+    "purpose_tr": "Yerel stratejileri ve global kayıtları doğrula"
+  },
+  {
+    "order": 104,
+    "key": "D011",
+    "phase": "09",
+    "stage": "47.05K",
+    "role": "protokol",
+    "path": "src/09_protocol/47_05K_Nihai_Tarihsel_Test_Protokolu.py",
+    "file": "47_05K_Nihai_Tarihsel_Test_Protokolu.py",
+    "cells": [
+      114
+    ],
+    "see_before": [
+      96,
+      102,
+      103
+    ],
+    "sha256": "cfb3e3f6213c68cc1ac9e7a353e2b67726e90bc18228f433765ff30b9df72c52",
+    "size": 15013,
+    "preset": true,
+    "purpose_tr": "Tarihsel test protokolünü ve girdi listesini sabitle"
+  },
+  {
+    "order": 105,
+    "key": "D010",
+    "phase": "10",
+    "stage": "47.06A",
+    "role": "eski",
+    "path": "archive/versions/47_06A_Tarihsel_Test_Ortak_Maske_Denetimi.py",
+    "file": "47_06A_Tarihsel_Test_Ortak_Maske_Denetimi.py",
+    "cells": [
+      115
+    ],
+    "see_before": [
+      104
+    ],
+    "sha256": "4c6a431bc0b4e69f5e9c8987c5ea274ae91fac4df57bcf934f2380a3876431d3",
+    "size": 13311,
+    "preset": false,
+    "purpose_tr": "Tarihsel maskenin ilk sürümü"
+  },
+  {
+    "order": 106,
+    "key": "D009",
+    "phase": "10",
+    "stage": "47.06A",
+    "role": "tarihsel",
+    "path": "src/10_historical/47_06A_v1_1_Tarihsel_Test_Ortak_Maske_Denetimi.py",
+    "file": "47_06A_v1_1_Tarihsel_Test_Ortak_Maske_Denetimi.py",
+    "cells": [
+      116
+    ],
+    "see_before": [
+      104
+    ],
+    "sha256": "c7781594ed05d63b05b20fdc349568a8c5e680f53b2ac0f5f71962610915051f",
+    "size": 15073,
+    "preset": true,
+    "purpose_tr": "Tarihsel ortak maskeyi doğrula"
+  },
+  {
+    "order": 107,
+    "key": "D008",
+    "phase": "10",
+    "stage": "47.06B",
+    "role": "eski",
+    "path": "archive/versions/47_06B_Yerel_Tarihsel_Test_Tahminleri.py",
+    "file": "47_06B_Yerel_Tarihsel_Test_Tahminleri.py",
+    "cells": [
+      117,
+      131
+    ],
+    "see_before": [
+      106
+    ],
+    "sha256": "d69de4ca9394dd20c2833ff92cd377fee93985597e40bb58df0a9d865732d41a",
+    "size": 15395,
+    "preset": false,
+    "purpose_tr": "Yerel tahminlerin ilk sürümü"
+  },
+  {
+    "order": 108,
+    "key": "D007",
+    "phase": "10",
+    "stage": "47.06B",
+    "role": "tarihsel",
+    "path": "src/10_historical/47_06B_v1_1_Yerel_Tarihsel_Test_Ortam_Gecisi.py",
+    "file": "47_06B_v1_1_Yerel_Tarihsel_Test_Ortam_Gecisi.py",
+    "cells": [
+      118
+    ],
+    "see_before": [
+      106
+    ],
+    "sha256": "a84e7ef9967485ae4128a4122ff049c3594416a0226ab328ac662f249fa68a4e",
+    "size": 19131,
+    "preset": true,
+    "purpose_tr": "Yerel tahminler için ortam geçişini denetle"
+  },
+  {
+    "order": 109,
+    "key": "D006",
+    "phase": "10",
+    "stage": "47.06C",
+    "role": "çıkarım",
+    "path": "src/10_historical/47_06C_Global_Tarihsel_Test_Tahminleri.py",
+    "file": "47_06C_Global_Tarihsel_Test_Tahminleri.py",
+    "cells": [
+      119,
+      123
+    ],
+    "see_before": [
+      106,
+      108,
+      92,
+      103
+    ],
+    "sha256": "b50e23dc09e0c74ad928c85ccacb525fa74c9815156ad45bd7692ebe578170d1",
+    "size": 18640,
+    "preset": true,
+    "purpose_tr": "Global modellerin kayıtlı ağırlıklarıyla tahmin üret"
+  },
+  {
+    "order": 110,
+    "key": "D005",
+    "phase": "10",
+    "stage": "47.06D",
+    "role": "analiz",
+    "path": "src/10_historical/47_06D_Tarihsel_Test_Metrik_ve_Istatistik.py",
+    "file": "47_06D_Tarihsel_Test_Metrik_ve_Istatistik.py",
+    "cells": [
+      125,
+      133
+    ],
+    "see_before": [
+      106,
+      108,
+      109
+    ],
+    "sha256": "ad31233f3e6587fc185ca7cbe10fd9d36ed8d787e585b1954d9732dae7c2e580",
+    "size": 15365,
+    "preset": true,
+    "purpose_tr": "Kayıtlı tahminleri puanla ve testleri hesapla"
+  },
+  {
+    "order": 111,
+    "key": "D004",
+    "phase": "10",
+    "stage": "47.06E",
+    "role": "analiz",
+    "path": "src/10_historical/47_06E_Dogrulama_Test_Genelleme_Analizi.py",
+    "file": "47_06E_Dogrulama_Test_Genelleme_Analizi.py",
+    "cells": [
+      126
+    ],
+    "see_before": [
+      93,
+      110
+    ],
+    "sha256": "d25c1f0e92eddd109c2c3568d066cb10d55d9ea7364f4ba946a4bbe15d75c2e8",
+    "size": 10286,
+    "preset": true,
+    "purpose_tr": "Doğrulama ve tarihsel testi karşılaştır"
+  },
+  {
+    "order": 112,
+    "key": "D002",
+    "phase": "11",
+    "stage": "47.07A",
+    "role": "keşifsel",
+    "path": "src/11_extensions/47_07A_TNSM_Ek_Modeller_ve_Maliyet_Deneyi.py",
+    "file": "47_07A_TNSM_Ek_Modeller_ve_Maliyet_Deneyi.py",
+    "cells": [
+      128
+    ],
+    "see_before": [
+      87,
+      106,
+      108,
+      109
+    ],
+    "sha256": "30620d19ae4a7f49eba6164983bba13718e9a7bbfa926d0c8b77a45f08b39a9e",
+    "size": 34318,
+    "preset": true,
+    "purpose_tr": "Ek modelleri ve hesaplama maliyetini incele"
+  },
+  {
+    "order": 113,
+    "key": "D001",
+    "phase": "11",
+    "stage": "47.07B",
+    "role": "keşifsel",
+    "path": "src/11_extensions/47_07B_Simetrik_Yerel_Global_Kontrol.py",
+    "file": "47_07B_Simetrik_Yerel_Global_Kontrol.py",
+    "cells": [
+      129
+    ],
+    "see_before": [
+      112,
+      92
+    ],
+    "sha256": "56beb641482b0f4c0013aae0d0e358a35020c8ef58ae8b3414dd419410b40c53",
+    "size": 30914,
+    "preset": true,
+    "purpose_tr": "Yerel ve global modellerin simetrik karşılaştırması"
+  },
+  {
+    "order": 114,
+    "key": "D000",
+    "phase": "11",
+    "stage": "47.07B",
+    "role": "alternatif",
+    "path": "archive/versions/47_07B_v2_Simetrik_Yerel_Global_Kontrol.py",
+    "file": "47_07B_v2_Simetrik_Yerel_Global_Kontrol.py",
+    "cells": [],
+    "see_before": [
+      112,
+      92
+    ],
+    "sha256": "a9adf8c46b01174d87b3e4c985983a2450a3a54516b23ce2466f47fee46fd1d3",
+    "size": 30551,
+    "preset": false,
+    "purpose_tr": "Aynı karşılaştırmanın devam destekli v2 sürümü"
+  },
+  {
+    "order": 115,
+    "key": "D164",
+    "phase": "12",
+    "stage": "mask",
+    "role": "maske",
+    "path": "replication/mask.py",
+    "file": "mask.py",
+    "cells": [],
+    "see_before": [],
+    "sha256": "24a4a01676868d47c6c2de84b06bc716b4ea308389a5c16da0024906c1829a41",
+    "size": 10582,
+    "preset": false,
+    "purpose_tr": "Ham veriden maske denetimi ve sentetik test"
+  },
+  {
+    "order": 116,
+    "key": "D165",
+    "phase": "12",
+    "stage": "reproduce",
+    "role": "puanlama",
+    "path": "replication/reproduce.py",
+    "file": "reproduce.py",
+    "cells": [],
+    "see_before": [
+      115
+    ],
+    "sha256": "fcca5ada4e90e1d688d9e2feb4cba6c4e9fbd32e6cd4c9ec95daaf22780f0316",
+    "size": 18452,
+    "preset": false,
+    "purpose_tr": "Kayıtlı tahminlerden 24 tabloyu yeniden üret"
+  }
+]

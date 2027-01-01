@@ -1,0 +1,368 @@
+# -*- coding: utf-8 -*-
+"""CESNET-TimeSeries26 / 47.4S -- 1-hour input, GLOBAL LSTM/GRU direct 7-day GPU pilot.
+
+FIXED-BUDGET VALIDATION (8 epochs, 64 train windows / institute / epoch).
+Fresh initialization; no checkpoint from 47.4R is loaded. The budget follows 47.4D.
+A new inference protocol: 168 observed hourly values -> 7 FUTURE daily n_flows totals.
+The forecast target remains daily and identical to prior 47.4D (1_day input)
+and local 47.4O comparisons; only input temporal resolution changes.
+Training selection is based ONLY on [2023-10-09, 2025-07-01) UTC.
+Validation common 47.4A mask is never used in training or fitting normalization.
+Target values on or after 2025-10-09 are never converted numerically.
+Global weights shared across institutions. Per-institution equal-K sampling.
+
+Requires 47_04D_Global_LSTM_GRU_Gunluk_Direkt_7Gun_Pilot.py and
+47_03B_Yerel_Global_Mimari_ve_Egitim_On_Denetimi.py in 06_Python_Kodları.
+For separate 47.4B and 47.4A artifacts the tool reads prior Google Drive outputs.
+GPU REQUIRED (NVIDIA T4/L4). CESNET47S_SELF_TEST=1 tests without GPU/data.
+"""
+from __future__ import annotations
+import hashlib, io, json, os, runpy, tarfile, time
+from pathlib import Path
+from datetime import datetime,timezone
+from collections import defaultdict
+import numpy as np
+import pandas as pd
+import torch
+from torch import nn
+from torch.utils.data import Dataset,DataLoader
+
+ROOT=Path('/content/drive/MyDrive/Colab Notebooks')
+CODE=ROOT/'06_Python_Kodları'
+D_SOURCE=Path(os.getenv('CESNET47S_D_SOURCE',str(CODE/'47_04D_Global_LSTM_GRU_Gunluk_Direkt_7Gun_Pilot.py')))
+B_SOURCE=Path(os.getenv('CESNET47S_B_SOURCE',str(CODE/'47_03B_Yerel_Global_Mimari_ve_Egitim_On_Denetimi.py')))
+ARCHIVE=Path(os.getenv('CESNET47_ARCHIVE',str(ROOT/'CESNET-TimeSeries26'/'institutions.tar.gz')))
+OUT_ROOT=Path(os.getenv('CESNET47_REPORT_ROOT',str(ROOT/'03_Deneyler'/'47_Yeni_Zaman_Olcegi_Calismasi')))
+FIRST=pd.Timestamp('2023-10-09T00:00:00Z')
+TRAIN_END=pd.Timestamp('2025-07-01T00:00:00Z')
+VALID_END=pd.Timestamp('2025-10-09T00:00:00Z')
+H=7;PER=24;SEQ=H*PER;N_TRAIN=631;N_PRETEST=731
+NS_HOUR=3_600_000_000_000
+EPOCHS=int(os.environ.get('CESNET47S_EPOCHS','8'))
+K=int(os.environ.get('CESNET47S_K','64'))
+BATCH=int(os.environ.get('CESNET47S_BATCH','64'))
+HIDDEN=int(os.environ.get('CESNET47S_HIDDEN','32'))
+LR=float(os.environ.get('CESNET47S_LR','0.001'))
+SEED=int(os.environ.get('CESNET47S_SEED','47404'))
+
+
+def check(cond,reason):
+    if not bool(cond):raise RuntimeError(reason)
+
+
+def read_hour_pretest(stream,axis):
+    """Drop test rows by timestamp BEFORE numeric conversion of n_flows."""
+    raw=pd.read_csv(io.BytesIO(stream.read()),usecols=['id_time','n_flows'],dtype=str)
+    code=pd.to_numeric(raw.id_time,errors='coerce').to_numpy(float)
+    ok=np.isfinite(code)&(code>=0)&(code<len(axis))&(code==np.floor(code))
+    valid_idx=code[ok].astype(np.int64)
+    slot=axis.asi8[valid_idx]//NS_HOUR - FIRST.value//NS_HOUR
+    is_pretest=(slot>=0)&(slot<N_PRETEST*PER)
+    slot=slot[is_pretest].astype(np.int64)
+    # The original raw target column from outside pretest is NOT numerically parsed.
+    val=pd.to_numeric(pd.Series(raw.loc[ok,'n_flows'].to_numpy()[is_pretest]),errors='coerce').to_numpy(float)
+    duplicate=pd.Index(slot).duplicated(keep=False)
+    good=np.isfinite(val)&(val>=0)&(val==np.floor(val))&(val<=9e15)&(~duplicate)
+    a=np.full(N_PRETEST*PER,np.nan,dtype=np.float64)
+    a[slot[good]]=val[good]
+    return a
+
+
+def fit_hour_taus(hour,day):
+    """Train-only daily starts with seven complete historical days and seven future days."""
+    check(hour.shape==(N_PRETEST*PER,) and day.shape==(N_PRETEST,), 'Kurum zaman dizisi yanlış')
+    bad_hour=np.r_[0,np.cumsum((~np.isfinite(hour[:N_TRAIN*PER])).astype(np.int64))]
+    bad_day=np.r_[0,np.cumsum((~np.isfinite(day[:N_TRAIN])).astype(np.int64))]
+    taus=np.arange(H,N_TRAIN-H+1,dtype=np.int32)
+    hist_good=(bad_hour[taus*PER]-bad_hour[(taus-H)*PER]==0)
+    future_good=(bad_day[taus+H]-bad_day[taus]==0)
+    return taus[hist_good&future_good]
+
+
+def s_hour(x,params):
+    return (np.log1p(np.asarray(x,float))-params['log_mean_train'])/params['log_std_train']
+
+
+def s_daily(x,params):
+    return (np.log1p(np.asarray(x,float))-params['log_mean_train'])/params['log_std_train']
+
+
+def inverse_daily(z,params,cap):
+    v=np.asarray(z,float)*params['log_std_train']+params['log_mean_train']
+    return np.expm1(np.clip(v,0.,np.log1p(cap)))
+
+
+class EqualInstitutionWindows(Dataset):
+    def __init__(self,source,k,seed):
+        self.data=source
+        self.ids=sorted(source)
+        rng=np.random.default_rng(seed)
+        self.items=[]
+        for iid in self.ids:
+            taus=source[iid]['taus']
+            check(len(taus),'Train window count zero '+str(iid))
+            picked=taus[rng.integers(0,len(taus),size=k)]
+            self.items.extend((iid,int(t)) for t in picked)
+        rng.shuffle(self.items)
+    def __len__(self):return len(self.items)
+    def __getitem__(self,j):
+        iid,tau=self.items[j];d=self.data[iid]
+        x=d['hour'][(tau-H)*PER:tau*PER]
+        y=d['day'][tau:tau+H]
+        check(x.size==SEQ and y.size==H and np.isfinite(x).all() and np.isfinite(y).all(),
+              f'Invalid train pair: {iid}/{tau}')
+        return (torch.from_numpy(s_hour(x,d['hour_par']).astype(np.float32)[:,None].copy()),
+                torch.from_numpy(s_daily(y,d['day_par']).astype(np.float32).copy()),
+                int(iid))
+
+
+class Direct7(nn.Module):
+    def __init__(self,kind,hid):
+        super().__init__()
+        self.rnn=nn.LSTM(1,hid,batch_first=True) if kind=='LSTM' else nn.GRU(1,hid,batch_first=True)
+        self.output=nn.Linear(hid,H)
+    def forward(self,x):
+        y,_=self.rnn(x)
+        return self.output(y[:,-1,:])
+
+
+def selftest():
+    # Local no-file tests; no fabricated real study output.
+    r=np.random.default_rng(47)
+    d=np.arange(N_PRETEST,dtype=float)+10
+    h=np.arange(N_PRETEST*PER,dtype=float)/PER+10
+    fit=fit_hour_taus(h,d)
+    check(fit[0]==7 and fit[-1]==624 and len(fit)==618,'Train window boundary incorrect')
+    h[PER*400]=np.nan
+    fit2=fit_hour_taus(h,d)
+    check(400 in fit2 and 401 not in fit2 and 407 not in fit2 and 408 in fit2,
+          'Missing input window exclusion incorrect')
+    hp={'log_mean_train':3.,'log_std_train':1.1}
+    dp={'log_mean_train':4.,'log_std_train':0.7}
+    xx=np.asarray([10.,40.,100.])
+    check(np.allclose(inverse_daily(s_daily(xx,dp),dp,1000),xx), 'Daily inverse wrong')
+    toy={i:{'hour':np.arange(N_PRETEST*PER,dtype=float)+i+1,
+             'day':np.arange(N_PRETEST,dtype=float)+i+1,
+             'taus':np.arange(7,625), 'hour_par':hp,'day_par':dp} for i in [10,20,30]}
+    ds=EqualInstitutionWindows(toy,3,17)
+    check(len(ds)==9, 'Equal institution sample wrong')
+    count=defaultdict(int)
+    for a,b,i in DataLoader(ds,batch_size=3,num_workers=0):
+        check(a.shape==(3,168,1) and b.shape==(3,7),'RNN tensor shapes wrong')
+        for x in i.tolist():count[x]+=1
+        for kind in ['LSTM','GRU']:
+            model=Direct7(kind,8)
+            res=model(a);loss=nn.functional.smooth_l1_loss(res,b)
+            check(res.shape==(3,7) and torch.isfinite(loss).item(),'RNN output invalid')
+            loss.backward()
+    check(count=={10:3,20:3,30:3},'Equal sampling wrong')
+    print('47.4S SELFTEST OK: 631d train cut, missing-hour mask, normalized target, 168→7, equal-K, LSTM/GRU backward. Synthetic only.')
+
+
+def main():
+    if os.environ.get('CESNET47S_SELF_TEST')=='1':return selftest()
+    check(torch.cuda.is_available(),'GPU gerekli: Colab > Çalışma zamanı > Çalışma zamanı türünü değiştir > T4/L4 GPU')
+    check((EPOCHS,K,BATCH,HIDDEN,LR,SEED)==(8,64,64,32,0.001,47404),
+          '47.4S fixed budget: epochs=8, K=64, batch=64, hidden=32, lr=.001, seed=47404')
+    for dep in [D_SOURCE,B_SOURCE,ARCHIVE]:check(dep.is_file(),'Dosya bulunamadı: '+str(dep))
+    D=runpy.run_path(str(D_SOURCE),run_name='__47S_LIB__')
+    B=runpy.run_path(str(B_SOURCE),run_name='__47S_DATA_LIB__')
+    adir,bdir,cohort,mask,day_scalers,profiles=D['read_protocol']()
+    ridge_dir,denoms,naive_ref=D['load_matched_ridge_reference']()
+    scalers=pd.read_csv(bdir/'47_03B_Kurum_Olcek_Egitim_Scaler.tsv',sep='\t',encoding='utf-8-sig')
+    hourly=scalers.loc[scalers.olcek=='1_hour'].copy()
+    check(len(hourly)==270 and hourly.kurum_id.nunique()==270,'270 hourly scalers missing')
+    hour_scalers={int(r.kurum_id):{'log_mean_train':float(r.log_mean_train),
+           'log_std_train':float(r.log_std_train)} for r in hourly.itertuples(index=False)}
+    check(set(hour_scalers)==set(cohort)==set(day_scalers), 'Scaler or cohort mismatch')
+    axes=B['read_axes']()
+    raw={iid:{} for iid in cohort};counts=defaultdict(int)
+    print('='*94)
+    print('CESNET TS26 | 47.4S | GLOBAL 1-HOUR LSTM/GRU | 168 HOURLY INPUT -> 7 DAILY OUTPUT | GPU')
+    print('GPU:',torch.cuda.get_device_name(0),'| epoch:',EPOCHS,'| K:',K,'| batch:',BATCH,
+          '| hidden:',HIDDEN,'| lr:',LR)
+    print('Train:',FIRST,'to',TRAIN_END,'(exclusive), validation 47.4A, TEST targets not numerically parsed')
+    print('Source:',adir,bdir,ridge_dir)
+    for m,axis in [('1_hour',axes['1_hour']),('1_day',axes['1_day'])]:
+        check(axis[0]==FIRST,f'Unexpected axis start {m}')
+    with tarfile.open(ARCHIVE,'r|gz') as f:
+        for entry in f:
+            if not entry.isfile():continue
+            nm=entry.name.replace('\\','/').lstrip('./')
+            if not (nm.startswith('institutions/agg_1_hour/') or nm.startswith('institutions/agg_1_day/')):continue
+            if not nm.endswith('.csv'):continue
+            sid=nm.rsplit('/',1)[-1][:-4]
+            if not sid.isdecimal():continue
+            iid=int(sid)
+            if iid not in raw:continue
+            scale='1_hour' if 'agg_1_hour/' in nm else '1_day'
+            check(scale not in raw[iid],f'Duplicate institution/scale {iid}/{scale}')
+            with f.extractfile(entry) as stream:
+                data=(read_hour_pretest(stream,axes['1_hour']) if scale=='1_hour'
+                      else D['read_daily_pretest'](stream,axes['1_day']))
+            check(len(data)==(N_PRETEST*PER if scale=='1_hour' else N_PRETEST),'Axis length wrong')
+            raw[iid][scale]=data;counts[scale]+=1
+    check(counts=={'1_hour':270,'1_day':270},f'Archive missing: {dict(counts)}')
+    by_inst={}; train_eligible={}
+    for iid in cohort:
+        hour=raw[iid]['1_hour'];day=raw[iid]['1_day']
+        hp=hour_scalers[iid];dp=day_scalers[iid]
+        chk=B['fit_log_zscore'](hour[:N_TRAIN*PER][np.isfinite(hour[:N_TRAIN*PER])])
+        for key in ['log_mean_train','log_std_train']:
+            check(np.isclose(chk[key],hp[key],rtol=1e-8,atol=1e-8),f'47.3B hour scaler mismatch {iid}/{key}')
+        fit=fit_hour_taus(hour,day)
+        vals=day[:N_TRAIN];good=vals[np.isfinite(vals)]
+        check(good.size>0,'Empty daily train '+str(iid))
+        d={'hour':hour,'day':day,'taus':fit,'hour_par':hp,'day_par':dp,
+           'cap':max(1.0,5*float(np.max(good))),'den_day':float(denoms[iid]['MASE_gun_egitim_payda']),
+           'den_week':float(denoms[iid]['MASE_hafta_egitim_payda'])}
+        by_inst[iid]=d
+        if len(fit):train_eligible[iid]=d
+    check(len(train_eligible)==270,'47.4S requires all 270 training institutions, as in 47.4R and 47.4D')
+    print('Global training eligible institutes:',len(train_eligible),'/270')
+    mask=mask.sort_values(['tau_utc','kurum_id']).reset_index(drop=True)
+    valid=[];naive_rows=[]
+    for r in mask.itertuples(index=False):
+        iid=int(r.kurum_id);tau=int((r.tau_utc-FIRST)/pd.Timedelta(days=1));d=by_inst[iid]
+        check(N_TRAIN<=tau and tau+7<=N_PRETEST,'Validation tau outside window')
+        x=d['hour'][(tau-7)*PER:tau*PER].copy()
+        y=d['day'][tau:tau+7].copy()
+        past7=d['day'][tau-7:tau].copy()
+        check(x.size==168 and y.size==past7.size==7 and np.isfinite(x).all() and
+              np.isfinite(y).all() and np.isfinite(past7).all(),
+              f'Common mask 47A not fulfilled in hour+day {iid}/{r.tau_utc}')
+        valid.append({'kurum_id':iid,'tau_utc':r.tau_utc,'x':x,'y':y,'naive':past7,'d':d})
+    check(len(valid)==1484 and len({v['kurum_id'] for v in valid})==255,
+          'Validation 47.4A mask 1484/255 mismatch')
+    # Independent guard: reference Naive-7 and actual identical to 47.4B.
+    for a in valid:
+        for h in range(7):
+            naive_rows.append({'kurum_id':a['kurum_id'],'tau_utc':a['tau_utc'],'gun_ufku':h+1,
+                'gercek_gunluk_n_flows':a['y'][h],'tahmin_gunluk_n_flows':a['naive'][h]})
+    chk=pd.DataFrame(naive_rows)
+    chk_ref=naive_ref.rename(columns={'gun_ufku':'gun_ufku'})
+    matched=chk.merge(chk_ref,on=['kurum_id','tau_utc','gun_ufku'],how='outer',
+                      indicator=True,validate='one_to_one',suffixes=('_new','_47B'))
+    check(len(matched)==10388 and matched['_merge'].eq('both').all(),'47.4B Naive reference mismatch')
+    for col in ('gercek_gunluk_n_flows','tahmin_gunluk_n_flows'):
+        check(np.allclose(matched[col+'_new'],matched[col+'_47B'],rtol=1e-12,atol=1e-5),
+              '47.4B reference differ: '+col)
+    stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S_%fZ')
+    out=OUT_ROOT/('47_04S_GLOBAL_1H_DIRECT7_GPU_ESIT_BUTCE_'+stamp);out.mkdir(parents=True,exist_ok=False)
+    print('1hour/1day data & Naive 47.4B match successful; output:',out)
+    dev=torch.device('cuda');history=[];time_rows=[];daily=[];weekly=[]
+    def append_preds(modelname,a,pred):
+        d=a['d'];iid=a['kurum_id'];tau=str(a['tau_utc']);true=a['y']
+        check(pred.shape==(7,) and np.isfinite(pred).all() and (pred>=0).all(),'Bad forecast')
+        weekly.append({'olcek':'1_hour','model':modelname,'kurum_id':iid,'tau_utc':tau,
+            'gercek_haftalik_n_flows':float(np.sum(true)),
+            'tahmin_haftalik_n_flows':float(np.sum(pred)),
+            'MASE_hafta_egitim_payda':d['den_week']})
+        for h in range(7):
+            daily.append({'olcek':'1_hour','model':modelname,'kurum_id':iid,'tau_utc':tau,
+                'gun_ileri':h+1,'hedef_tarih_utc':str(a['tau_utc']+pd.Timedelta(days=h)),
+                'gercek_gunluk_n_flows':float(true[h]),
+                'tahmin_gunluk_n_flows':float(pred[h]),
+                'MASE_gun_egitim_payda':d['den_day']})
+    for a in valid:append_preds('Naive_7',a,a['naive'])
+    for j,kind in enumerate(['LSTM','GRU']):
+        torch.manual_seed(SEED+j);np.random.seed(SEED+j);torch.cuda.manual_seed_all(SEED+j)
+        torch.cuda.reset_peak_memory_stats()
+        model=Direct7(kind,HIDDEN).to(dev)
+        optim=torch.optim.AdamW(model.parameters(),lr=LR,weight_decay=1e-4)
+        tstart=time.perf_counter()
+        for e in range(1,EPOCHS+1):
+            ds=EqualInstitutionWindows(train_eligible,K,SEED+e*1009)
+            dl=DataLoader(ds,batch_size=BATCH,num_workers=0,pin_memory=True,shuffle=False)
+            model.train();n=0;s=0.;visit=defaultdict(int)
+            for X,Y,iids in dl:
+                X=X.to(dev,non_blocking=True);Y=Y.to(dev,non_blocking=True)
+                optim.zero_grad(set_to_none=True)
+                yp=model(X);loss=nn.functional.smooth_l1_loss(yp,Y)
+                check(torch.isfinite(loss).item(),'Non-finite train loss')
+                loss.backward();norm=nn.utils.clip_grad_norm_(model.parameters(),1.)
+                check(torch.isfinite(norm).item(),'Non-finite gradient')
+                optim.step()
+                n+=len(X);s+=float(loss.item())*len(X)
+                for iid in iids.tolist():visit[int(iid)]+=1
+            check(n==len(train_eligible)*K and all(visit[i]==K for i in train_eligible),
+                  'Equal institution sample invariance failed')
+            history.append({'olcek':'1_hour','model':kind,'epoch':e,'train_loss':s/n,
+                'n_train_sample':n,'n_train_institution':len(train_eligible),'K_per_institution':K})
+            pd.DataFrame(history).to_csv(out/'47_04S_Epoch_Train_Loss.tsv',sep='\t',index=False,encoding='utf-8-sig')
+            # Preserve the latest checkpoint of each model after each epoch; not a resume mechanism.
+            torch.save({'model_state':model.state_dict(),'optimizer_state':optim.state_dict(),
+                        'epoch':e,'kind':kind,'n_train_institution':len(train_eligible),'seed':SEED+j},
+                       out/f'47_04S_{kind}_Checkpoint.pt')
+            print(f'  1_hour {kind} epoch {e}/{EPOCHS} | n={n} | train SmoothL1={s/n:.6f}')
+        train_seconds=time.perf_counter()-tstart
+        model.eval()
+        with torch.inference_mode():
+            for k in range(0,len(valid),128):
+                vs=valid[k:k+128]
+                X=np.stack([s_hour(a['x'],a['d']['hour_par']) for a in vs]).astype(np.float32)[:,:,None]
+                predz=model(torch.from_numpy(X).to(dev)).cpu().numpy()
+                check(predz.shape==(len(vs),7) and np.isfinite(predz).all(),'Invalid batch predictions')
+                for a,z in zip(vs,predz):
+                    pred=inverse_daily(z,a['d']['day_par'],a['d']['cap'])
+                    append_preds(kind,a,pred)
+        time_rows.append({'olcek':'1_hour','model':kind,'train_seconds':train_seconds,
+            'parameters':sum(p.numel() for p in model.parameters()),
+            'gpu_peak_alloc_MB':torch.cuda.max_memory_allocated()/1048576,
+            'checkpoint_saved':True})
+        del model,optim
+        torch.cuda.empty_cache()
+    DD=pd.DataFrame(daily);WW=pd.DataFrame(weekly)
+    check(len(DD)==3*10388 and len(WW)==3*1484,'Expected global 1hour rows missing')
+    for group,g in DD.groupby(['kurum_id','tau_utc','gun_ileri']):
+        check(g.model.nunique()==3 and np.isclose(g.gercek_gunluk_n_flows.max(),
+            g.gercek_gunluk_n_flows.min(),rtol=1e-12,atol=.01),'Target misalignment')
+    sums=DD.groupby(['kurum_id','tau_utc','model'])['tahmin_gunluk_n_flows'].sum()
+    weekidx=WW.set_index(['kurum_id','tau_utc','model'])
+    check(np.allclose(sums.loc[weekidx.index],weekidx.tahmin_haftalik_n_flows,rtol=1e-12,atol=1e-2),
+          'Predicted week sum inconsistent')
+    records=[]
+    for target,df,a,pred,den in [
+        ('GUN',DD,'gercek_gunluk_n_flows','tahmin_gunluk_n_flows','MASE_gun_egitim_payda'),
+        ('HAFTA',WW,'gercek_haftalik_n_flows','tahmin_haftalik_n_flows','MASE_hafta_egitim_payda')]:
+        for (iid,kind),z in df.groupby(['kurum_id','model']):
+            val=float(z[den].iloc[0]);m=D['compute_metrics'](z[a],z[pred],val)
+            records.append({'hedef':target,'olcek':'1_hour','kurum_id':int(iid),
+                'model':kind,'n_hedef':len(z),**m})
+    scores=pd.DataFrame(records)
+    macro=scores.groupby(['hedef','olcek','model'],as_index=False).agg(
+        n_kurum=('kurum_id','nunique'),makro_SMAPE=('SMAPE_yuzde','mean'),
+        makro_MAE=('MAE','mean'),makro_RMSE=('RMSE','mean'),
+        makro_WAPE=('WAPE_yuzde','mean'),makro_MASE=('MASE','mean'),makro_R2=('R2','mean'))
+    outputs={
+        '47_04S_Gunluk_Tahminler.tsv':DD,'47_04S_Haftalik_Tahminler.tsv':WW,
+        '47_04S_Kurum_Bazli_Metrikler.tsv':scores,'47_04S_Makro_Metrikler.tsv':macro,
+        '47_04S_Egitim_Timing.tsv':pd.DataFrame(time_rows)}
+    for filename,tab in outputs.items():
+        tab.to_csv(out/filename,sep='\t',index=False,encoding='utf-8-sig',float_format='%.12g')
+    proto={'experiment':'47.4S','status':'FIXED_BUDGET_EXPLORATORY_VALIDATION','input_scale':'1_hour',
+        'input_steps':168,'input_window_days':7,'output':'direct 7 daily n_flows totals',
+        'training_start':str(FIRST),'training_end_exclusive':str(TRAIN_END),
+        'validation_end_exclusive':str(VALID_END),'train_institutions_total':270,
+        'train_institutions_with_windows':len(train_eligible),'validation_institutions':255,
+        'validation_institution_weeks':1484,'train_normalization_only':True,
+        'future_validation_targets_never_training':True,'test_targets_read':False,
+        'epochs':EPOCHS,'K':K,'batch':BATCH,'hidden':HIDDEN,'lr':LR,'seed':SEED,
+        'gpu':torch.cuda.get_device_name(0),'source_47A':str(adir),
+        'source_47_03B':str(bdir),'source_47B':str(ridge_dir),
+        'weights_saved_after_each_epoch':True,'fresh_initialization':True,
+        'reference_budget':'47.4D: 8 epochs, K=64, batch=64, hidden=32, lr=.001, seed=47404',
+        'resume_supported':False,
+        'caveats':['8 epochs and K=64 match 47.4D nominal sample budget; not equal GPU compute or identical train windows. Single seed, exploratory validation.',
+                   'Global direct-7 vs local recursive confounds model class and forecast strategy.',
+                   'Validation analysis is exploratory and not a blind independent test.']}
+    (out/'47_04S_Protokol.json').write_text(json.dumps(proto,ensure_ascii=False,indent=2),encoding='utf-8')
+    print('\n=== 47.4S 1H GLOBAL LSTM/GRU DIRECT 7 GPU ESIT BUTCE (KEŞİFSEL) ===')
+    print(macro.to_string(index=False,float_format=lambda x:f'{x:,.4f}'))
+    print('\n=== EGITIM KAYNAK / KAPSAM ===')
+    print(pd.DataFrame(time_rows).to_string(index=False,float_format=lambda x:f'{x:.3f}'))
+    print('Gunluk:',len(DD),'/',31164,'Haftalik:',len(WW),'/',4452)
+    print('OUT:',out)
+    print('BİTTİ: 47.4S sabit bütçeli keşifsel doğrulama; 10m henüz çalıştırılmadı; test hedefleri sayısal olarak işlenmedi.')
+
+if __name__=='__main__':main()
